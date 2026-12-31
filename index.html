@@ -88,7 +88,7 @@ const VIPIMO={
 "Suruali":[["kiuno","Kiuno",32,"Zungusha tepu kiunoni unapovaa suruali."],["nyonga","Nyonga ya suruali",40,"Zungusha tepu kwenye makalio palipojaza zaidi."],["mguu","Urefu wa mguu",42,"Anzia kiunoni pembeni, shusha mpaka kwenye kiatu."],["paja","Paja",24,"Zungusha tepu kwenye paja palipojaza zaidi."],["chini","Upana wa chini",8,"Pima upana unaoutaka mdomo wa suruali chini, ukiwa umekunjwa."]],
 "Koti la suti":[["kifua","Kifua",40,"Zungusha tepu kifuani chini ya kwapa."],["kiuno","Kiuno",34,"Zungusha tepu kiunoni."],["bega","Bega",18,"Bega moja mpaka bega jingine mgongoni."],["mkono","Urefu wa mkono",25,"Begani mpaka kifundo cha mkono."],["urefu","Urefu wa koti",30,"Begani mpaka unapotaka koti liishie."]]
 };
-function vipimo vyaNguo(){
+function vipimoVyaNguo(){
  if(VIPIMO[nguo.value]) return VIPIMO[nguo.value];
  return [["kifua","Kifua",38,"Zungusha tepu kifuani chini ya kwapa."],
  ["kiuno","Kiuno",32,"Zungusha tepu kiunoni palipopungua zaidi."],
@@ -102,7 +102,6 @@ karibu.innerText="Karibu "+fundi.value;onyeshaArchive();}
 function toka(){main.style.display="none";login.style.display="block";}
 function onyeshaPicha(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
 r.onload=()=>{pichaData=r.result;picha.src=pichaData;picha.style.display="block";};r.readAsDataURL(f);}
-
 function mchoro(aina,maandishi){
  const rangi={pima:"#facc15",kunja:"#fde68a",chaki:"#bfdbfe",kata:"#fecaca",shona:"#bbf7d0"};
  return `<div class="mchoro"><svg width="300" height="170" viewBox="0 0 300 170">
@@ -114,7 +113,7 @@ function mchoro(aina,maandishi){
 function onyeshaVipimo(){
  sehemuVipimo.style.display="block";
  maelezoVipimo.innerText="Aha! Ili ushone "+nguo.value+" kama picha, yenye "+mikono.value.toLowerCase()+", shingo ya "+shingoStyle.value+", "+fit.value.toLowerCase()+", lazima upime hivi:";
- vipimoBox.innerHTML=vipimo vyaNguo().map((v,i)=>
+ vipimoBox.innerHTML=vipimoVyaNguo().map((v,i)=>
  `<details ${i===0?"open":""}><summary>${i+1}. Pima ${v[1]} 👇</summary>
  ${mchoro("pima","📏 "+v[1])}<p>${v[3]}</p>
  <label>Ulipima inchi ngapi?</label><input id="v_${v[0]}" type="number" value="${v[2]}"></details>`).join("");
@@ -122,7 +121,7 @@ function onyeshaVipimo(){
 }
 function chukua(){
  let o={jinsia:jinsia.value,nguo:nguo.value,mikono:mikono.value,shingo:shingoStyle.value,fit:fit.value,kufunga:kufunga.value,mifuko:mifuko.value};
- vipimo vyaNguo().forEach(v=>o[v[0]]=+document.getElementById("v_"+v[0]).value);
+ vipimoVyaNguo().forEach(v=>o[v[0]]=+document.getElementById("v_"+v[0]).value);
  return o;
 }
 function hatua(h){

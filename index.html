@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUNDI CHEREHANI</title>
+<style>
+body{font-family:Arial;background:#111827;color:#fff;margin:0;padding:14px}
+.box{max-width:700px;margin:auto;background:#1f2937;padding:18px;border-radius:18px;border:2px solid #f59e0b}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:0;box-sizing:border-box}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#f59e0b;font-weight:bold;font-size:16px;margin:6px 0}
+.green{background:#16a34a;color:#fff}.blue{background:#2563eb;color:#fff}
+.step{background:#111827;padding:12px;border-left:5px solid #f59e0b;border-radius:10px;margin:8px 0;line-height:1.6}
+img{max-width:100%;border-radius:14px;margin:10px 0}
+label{font-size:14px;color:#fde68a}
+</style></head><body>
+<div class="box" id="login">
+<h1>✂️ FUNDI CHEREHANI</h1><p>Ingia kuanza kukata na kushona</p>
+<label>Jina la fundi</label><input id="fundi" placeholder="Mf: Octavian">
+<label>Password</label><input id="pass" type="password" placeholder="1234">
+<button onclick="ingia()">INGIA</button><p>Password ya kuanza: 1234</p>
+</div>
+
+<div class="box" id="main" style="display:none">
+<h1>✂️ FUNDI CHEREHANI</h1><p id="karibu"></p>
+
+<label>1. Upload picha ya mtindo unaoutaka</label>
+<input type="file" accept="image/*" onchange="onyeshaPicha(event)">
+<img id="picha" style="display:none">
+
+<label>2. Ni nguo gani?</label>
+<select id="nguo">
+<option>Gauni</option><option>Suruali</option><option>Shati</option>
+<option>Sketi</option><option>Overall</option><option>Suspender</option>
+</select>
+
+<label>3. Ni ya nani?</label>
+<select id="mtu"><option>Mtu mzima</option><option>Mtoto</option><option>Mwanafunzi</option></select>
+
+<label>Style yake ikoje?</label>
+<select id="style">
+<option>Ya kawaida</option><option>Ya kubana mwili</option><option>Ya kulegea</option>
+<option>Ya sherehe</option><option>Ya ofisini</option><option>Ya mtaani / fashion</option>
+</select>
+
+<label>Kifua (inchi)</label><input id="kifua" type="number" value="38">
+<label>Kiuno (inchi)</label><input id="kiuno" type="number" value="32">
+<label>Nyonga (inchi)</label><input id="nyonga" type="number" value="40">
+<label>Urefu wa nguo (inchi)</label><input id="urefu" type="number" value="42">
+<label>Jina la mteja</label><input id="mteja" placeholder="Jina la mteja">
+
+<button onclick="kata()">✂️ NIONYESHE KUKATA HATUA KWA HATUA</button>
+<button class="blue" onclick="shona()">🧵 NIONYESHE KUSHONA HATUA KWA HATUA</button>
+<button class="green" onclick="ubunifu()">🤖 AI: NIBUNIE STYLE MPYA</button>
+<button onclick="tunza()">💾 TUNZA NGUO HII</button>
+
+<div id="matokeo"></div>
+<h2>📁 Nguo tulizowahi kushona</h2><div id="archive"></div>
+</div>
+
+<script>
+let pichaData="";
+function ingia(){
+ if(document.getElementById('pass').value!=="1234"){alert("Password si sahihi, tumia 1234");return;}
+ document.getElementById('login').style.display="none";
+ document.getElementById('main').style.display="block";
+ document.getElementById('karibu').innerText="Karibu Fundi "+document.getElementById('fundi').value;
+ onyeshaArchive();
+}
+function onyeshaPicha(e){
+ let f=e.target.files[0]; if(!f)return;
+ let r=new FileReader();
+ r.onload=function(){pichaData=r.result;let i=document.getElementById('picha');i.src=pichaData;i.style.display="block";}
+ r.readAsDataURL(f);
+}
+function vipimo(){
+ return {nguo:nguo.value,mtu:mtu.value,style:style.value,
+ kifua:+kifua.value,kiuno:+kiuno.value,nyonga:+nyonga.value,urefu:+urefu.value};
+}
+function kata(){
+ let v=vipimo();
+ let hatua=[
+ "1. Kunja kitambaa mara mbili, upande mzuri ukiwa ndani. Hakikisha kingo zimenyooka.",
+ "2. Pima urefu wa "+v.nguo+": inchi "+v.urefu+", ongeza inchi 2 za kukunja chini na kushona.",
+ "3. Kifua: inchi "+v.kifua+" ÷ 4 = "+(v.kifua/4)+", ongeza inchi 1 ya mshono na nafasi ya kupumua.",
+ "4. Kiuno: inchi "+v.kiuno+" ÷ 4 = "+(v.kiuno/4)+", ongeza inchi 1 ya mshono.",
+ "5. Nyonga: inchi "+v.nyonga+" ÷ 4 = "+(v.nyonga/4)+", ongeza inchi 1 ya mshono.",
+ "6. Chora mstari wa shingo, bega na kwapa kwa chaki. Usikate kwanza, hakiki vipimo.",
+ "7. Kata sehemu ya mbele kwanza, kisha tumia hiyo kama kioo kukata sehemu ya nyuma.",
+ "8. Kata mikono/miguu kulingana na style: "+v.style+". Acha inchi 0.5 kila upande wa mshono.",
+ "9. Weka alama ndogo kwenye kiuno na katikati, zitakusaidia kuunganisha bila kupinda.",
+ "10. Pangilia vipande vyote mezani: mbele, nyuma, mikono/miguu, kola/kiuno. Sasa uko tayari kushona."
+ ];
+ if(v.nguo==="Suruali"||v.nguo==="Overall")
+  hatua.push("11. Kwa "+v.nguo+": kata miguu miwili, hakikisha sehemu ya kupandia imenyooka, acha nafasi ya zipu mbele.");
+ if(v.nguo==="Sketi")
+  hatua.push("11. Kwa sketi: kata kiuno kwanza, kisha panua chini kulingana na style, acha nafasi ya zipu nyuma.");
+ if(v.mtu==="Mtoto")
+  hatua.push("12. Kwa mtoto: ongeza inchi 1 zaidi ya kukua, usibane sana kiuno.");
+ matokeo.innerHTML="<h2>✂️ Kukata: "+v.nguo+" ya "+v.mtu+"</h2>"+
+ hatua.map(h=>"<div class='step'>"+h+"</div>").join("");
+}
+function shona(){
+ let v=vipimo();
+ let hatua=[
+ "1. Unganisha mabega ya mbele na nyuma, shona mshono mmoja kila bega.",
+ "2. Shona kola au pindo la shingo, piga pasi ili likae vizuri.",
+ "3. Unganisha mikono/miguu kwenye kwapa/pandia, hakikisha alama zinakutana.",
+ "4. Shona pembeni kutoka kwapa mpaka chini, acha nafasi ya zipu kama ipo.",
+ "5. Weka zipu au vifungo. Jaribu kufunga na kufungua kabla hujaendelea.",
+ "6. Kunja pindo la chini inchi 1, piga pasi, kisha shona mshono wa mwisho.",
+ "7. Piga pasi nguo yote, kata nyuzi zilizozidi.",
+ "8. Mvalishe mteja au mannequin, angalia kiuno, kifua na urefu. Rekebisha palipobana au kulegea.",
+ "9. Nguo imekamilika: "+v.nguo+" ya "+v.mtu+", style ya "+v.style+"."
+ ];
+ matokeo.innerHTML="<h2>🧵 Kushona mpaka nguo kamili</h2>"+
+ hatua.map(h=>"<div class='step'>"+h+"</div>").join("");
+}
+function ubunifu(){
+ let v=vipimo();
+ let mawazo=[
+ "Ongeza mifuko miwili ya pembeni yenye kitambaa cha rangi tofauti.",
+ "Weka mstari wa kitambaa cha Kitenge kwenye kifua na mikononi.",
+ "Badili vifungo vya kawaida kuwa vifungo vikubwa vya dhahabu.",
+ "Ongeza mkanda wa kiuno unaoweza kutolewa, ubadilishe muonekano.",
+ "Fanya upande mmoja mrefu kuliko mwingine kwa style ya kisasa.",
+ "Ongeza zipu inayoonekana nyuma kama pambo, si kuficha.",
+ "Changanya vitambaa viwili: juu rangi moja, chini rangi nyingine."
+ ];
+ let chagua=mawazo.sort(()=>0.5-Math.random()).slice(0,3);
+ matokeo.innerHTML="<h2>🤖 AI Ubunifu wa style mpya</h2><div class='step'><b>"+v.nguo+" mpya ya "+v.mtu+"</b><br>"+
+ chagua.join("<br>")+"<br><br>Ukikubali style hii, bonyeza KUKATA, mfumo utakupa hatua zake.</div>";
+}
+function tunza(){
+ let v=vipimo();
+ let data=JSON.parse(localStorage.getItem("nguo")||"[]");
+ data.unshift({mteja:mteja.value||"Bila jina",...v,tarehe:new Date().toLocaleString(),picha:pichaData});
+ localStorage.setItem("nguo",JSON.stringify(data));
+ onyeshaArchive(); alert("Nguo imetunzwa!");
+}
+function onyeshaArchive(){
+ let data=JSON.parse(localStorage.getItem("nguo")||"[]");
+ archive.innerHTML=data.length?data.map(d=>
+ "<div class='step'><b>"+d.nguo+"</b> ya "+d.mtu+"<br>Mteja: "+d.mteja+
+ "<br>Vipimo: Kifua "+d.kifua+", Kiuno "+d.kiuno+", Nyonga "+d.nyonga+", Urefu "+d.urefu+
+ "<br>Style: "+d.style+"<br>"+d.tarehe+
+ (d.picha?"<br><img src='"+d.picha+"'>":"")+"</div>").join("")
+ :"<p>Hakuna nguo iliyotunzwa bado.</p>";
+}
+</script></body></html>

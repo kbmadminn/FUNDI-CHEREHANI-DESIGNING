@@ -52,12 +52,9 @@ summary{font-weight:bold;cursor:pointer}
 <div class="content">
 <div id="pichaSec" class="sehemu active">
 <div class="hatuaKuu"><b>🖼️ Weka picha, AI itaisoma yenyewe</b></div>
-
-<div class="hatuaKuu">
-<b>🟢 Supabase</b>
+<div class="hatuaKuu"><b>🟢 Supabase</b>
 <button class="big green" onclick="testSupabase()">🧪 TEST SUPABASE</button>
-<p id="supaStatus">Bado haijatestwa</p>
-</div>
+<p id="supaStatus">Bado haijatestwa</p></div>
 
 <label>🔑 API Key ya Gemini (weka mara moja)</label>
 <input id="apiKey" type="password" placeholder="Bandika key yako hapa">
@@ -93,15 +90,11 @@ summary{font-weight:bold;cursor:pointer}
 </div></div></div>
 
 <script>
-/* ===== BANDIKA VYA SUPABASE YAKO HAPA ===== */
-const SUPABASE_URL="WEKA_PROJECT_URL_HAPA";
-const SUPABASE_ANON="WEKA_ANON_PUBLIC_KEY_HAPA";
-/* Mfano: const SUPABASE_URL="https://abcd1234.supabase.co"; */
-
+const SUPABASE_URL="https://skugygfmtnwsocmsqoql.supabase.co";
+const SUPABASE_ANON="sb_publishable_3IrA57I3zu8OrvOC5dwTgA_AVKtR6Fo";
 let pichaData="",aiStyle=null;
 function supaHeaders(){return{"apikey":SUPABASE_ANON,"Authorization":"Bearer "+SUPABASE_ANON,"Content-Type":"application/json"};}
 async function testSupabase(){
- if(SUPABASE_URL.includes("WEKA_")){supaStatus.innerHTML="❌ Bado hujaweka Project URL na anon key kwenye kode";return;}
  supaStatus.innerHTML="🧪 Inatest...";
  try{
   let r=await fetch(SUPABASE_URL+"/rest/v1/nguo?select=*&limit=5",{headers:supaHeaders()});
@@ -126,7 +119,7 @@ function ingia(){if(pass.value!=="1234"){alert("Password 1234");return;}
 login.style.display="none";main.style.display="block";karibu.innerText="Karibu "+fundi.value;
 apiKey.value=localStorage.getItem("geminiKey")||"";
 keyStatus.innerHTML=apiKey.value?"✅ Key ipo imehifadhiwa":"⚠️ Bado hujaweka key";
-jijaze();}
+jijaze();testSupabase();}
 function toka(){main.style.display="none";login.style.display="block";}
 function onyeshaPicha(e){let f=e.target.files[0];if(!f)return;aiStyle=null;
 uchambuziAI.innerHTML="Picha imewekwa. Bonyeza AI: CHAMBUA PICHA HII";
@@ -145,7 +138,8 @@ Jibu Kiswahili rahisi, JSON tu, bila markdown:
 Eleza style halisi: mikono, shingo, paneli za rangi/kitenge, mistari iliyopinda, mapambo, mpasuo, mkia.`;
   let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+key,{
    method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:aina,data:base64}}]}]})});
+   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:aina,data:base64}}]}]})
+  });
   let j=await r.json();
   if(j.error){uchambuziAI.innerHTML="❌ "+j.error.message;return;}
   aiStyle=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,"").trim());
@@ -176,10 +170,7 @@ function shona(){let v=chukua();if(!v)return;
 if(aiStyle){matokeo.innerHTML="<img src='"+pichaData+"' style='width:100%'>"+
 "<div class='hatuaKuu'><b>🧵 Kushona kama picha</b></div>"+hatuaHTML(aiStyle.namna_ya_kushona);return;}
 matokeo.innerHTML=hatuaHTML(["Unganisha vipande","Piga pasi"]);}
-
-/* TUNZA KWENYE SUPABASE */
 async function tunza(){let v=chukua();if(!v)return;
- if(SUPABASE_URL.includes("WEKA_")){alert("Weka Supabase URL na anon key kwenye kode kwanza");return;}
  let r=await fetch(SUPABASE_URL+"/rest/v1/nguo",{method:"POST",
   headers:{...supaHeaders(),"Prefer":"return=representation"},
   body:JSON.stringify({mteja:mteja.value||"Bila jina",
@@ -188,7 +179,6 @@ async function tunza(){let v=chukua();if(!v)return;
  if(!r.ok){alert("❌ "+await r.text());return;}
  alert("✅ Imetunzwa Supabase!");fungua('archiveSec');onyeshaArchive();}
 async function onyeshaArchive(){
- if(SUPABASE_URL.includes("WEKA_")){archive.innerHTML="<p>Weka Supabase URL kwanza</p>";return;}
  archive.innerHTML="Inapakia kutoka Supabase...";
  let r=await fetch(SUPABASE_URL+"/rest/v1/nguo?select=*&order=id.desc",{headers:supaHeaders()});
  let d=await r.json();

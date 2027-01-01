@@ -51,20 +51,20 @@ summary{font-weight:bold;cursor:pointer}
 
 <div class="content">
 <div id="pichaSec" class="sehemu active">
-<div class="hatuaKuu"><b>🖼️ Weka picha, AI itaisoma yenyewe</b><br>
-Huhitaji kujua jina la mkono wala style. AI itaeleza ilivyo.</div>
+<div class="hatuaKuu"><b>🖼️ Weka picha, AI itaisoma yenyewe</b></div>
 
-<label>API Key ya Gemini (inawekwa mara moja, inatunzwa)</label>
-<input id="apiKey" type="password" placeholder="Weka key yako hapa">
+<label>🔑 API Key ya Gemini (weka mara moja, mfumo utaihifadhi)</label>
+<input id="apiKey" type="password" placeholder="Bandika key yako hapa">
+<button class="big green" onclick="hifadhiKey()">💾 HIFADHI KEY</button>
+<p id="keyStatus" style="font-size:14px"></p>
 
 <label>Upload picha ya nguo</label>
 <input type="file" accept="image/*" onchange="onyeshaPicha(event)">
 <img id="picha" style="display:none;width:100%">
-
 <button class="big purple" onclick="chambuaPicha()">🤖 AI: CHAMBUA PICHA HII</button>
 <div id="uchambuziAI" class="hatuaKuu">Bado picha haijachambuliwa na AI</div>
 
-<label>Au chagua kipande mwenyewe kama huna picha</label>
+<label>Au chagua kipande mwenyewe</label>
 <select id="nguo" onchange="jijaze()">
 <option>Gauni</option><option>Jumpsuit</option><option>Sketi</option><option>Blouse</option>
 <option>Abaya</option><option>Shati</option><option>Suruali</option><option>Shorts</option>
@@ -74,33 +74,18 @@ Huhitaji kujua jina la mkono wala style. AI itaeleza ilivyo.</div>
 <label>Jinsia</label><select id="jinsia"><option>Mwanamke</option><option>Mwanaume</option></select>
 <label>Umri</label><select id="umri"><option>Mtu mzima</option><option>Mtoto</option><option>Mwanafunzi</option></select>
 <label>Inafungwaje?</label>
-<select id="kufunga">
-<option>Koti: kifungo 1</option><option>Koti: vifungo 2</option><option>Koti: vifungo 3</option>
-<option>Koti: six button</option><option>Koti: four button</option>
-<option>Zipu nyuma</option><option>Zipu mbele</option><option>Zipu pembeni</option>
-<option>Zipu ya suruali + hook</option><option>Zipu ya jacket</option>
-<option>Vifungo vya shati mbele</option><option>Vifungo vya gauni mbele</option>
-<option>Vifungo vya gauni nyuma</option><option>Vifungo vya kaunda suti</option>
-<option>Vifungo vya kanzu</option><option>Hook ya sketi / suruali</option>
-<option>Elastic kiunoni</option><option>Kamba ya kufunga</option><option>Haina, inavaliwa kichwani</option></select>
-<label>Shingo / kola</label>
-<select id="shingoStyle">
-<option>Notch lapel ya koti</option><option>Peak lapel ya six button</option>
-<option>Kola ya shati</option><option>Shingo V</option><option>Shingo mviringo</option>
-<option>Shingo ya mashua</option><option>Haina mikono, mikanda</option>
-<option>Kola ndogo ya kanzu</option><option>Hood ya jacket</option></select>
-<label>Vifungo</label>
-<select id="vifungoStyle">
-<option>Kifungo 1 katikati</option><option>Vifungo 2 katikati</option><option>Vifungo 3 katikati</option>
-<option>Six button: safu mbili</option><option>Four button: safu mbili</option>
-<option>Vifungo vya shati mstari mmoja</option><option>Hakuna vifungo, zipu</option>
-<option>Hakuna vifungo, wazi</option></select>
+<select id="kufunga"><option>Zipu nyuma</option><option>Koti: vifungo 2</option>
+<option>Koti: six button</option><option>Vifungo vya shati mbele</option>
+<option>Zipu ya suruali + hook</option><option>Elastic kiunoni</option></select>
+<label>Shingo</label>
+<select id="shingoStyle"><option>Shingo V</option><option>Shingo mviringo</option>
+<option>Notch lapel ya koti</option><option>Kola ya shati</option></select>
 <div class="hatuaKuu"><b>Vipande:</b><br><span id="uchambuzi"></span></div>
-<button class="big" onclick="fungua('designSec')">🎨 ANGALIA UBUNIFU AI</button>
+<button class="big" onclick="fungua('designSec')">🎨 UBUNIFU AI</button>
 </div>
 
 <div id="designSec" class="sehemu">
-<div class="hatuaKuu"><b>🎨 Ubunifu AI: bonyeza design unayoipenda</b></div>
+<div class="hatuaKuu"><b>🎨 Ubunifu AI</b></div>
 <div id="designs" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div></div>
 
 <div id="vipimoSec" class="sehemu">
@@ -108,156 +93,92 @@ Huhitaji kujua jina la mkono wala style. AI itaeleza ilivyo.</div>
 <label>Jina la mteja</label><input id="mteja">
 <button class="big green" onclick="fungua('kataSec');kata()">✂️ NIMEPIMA, NIFUNDISHE KUKATA</button></div>
 
-<div id="kataSec" class="sehemu"><div id="matokeo"><p>Bonyeza Nifundishe kukata kushoto.</p></div></div>
+<div id="kataSec" class="sehemu"><div id="matokeo"></div></div>
 <div id="archiveSec" class="sehemu"><h2>📁 Nguo tulizoshona</h2><div id="archive"></div></div>
 </div></div></div>
 
 <script>
 let pichaData="",aiStyle=null;
-const AUTO={
-"Gauni":["Mwanamke","Zipu nyuma","Bodice, sketi ya gauni, mikono, zipu","Shingo V","Hakuna vifungo, zipu"],
-"Jumpsuit":["Mwanamke","Zipu nyuma","Bodice, suruali, mikanda, zipu","Shingo V","Hakuna vifungo, zipu"],
-"Sketi":["Mwanamke","Zipu nyuma","Sketi mbele/nyuma, mkanda, zipu","Shingo mviringo","Hakuna vifungo, zipu"],
-"Blouse":["Mwanamke","Vifungo vya gauni mbele","Mbele, mgongo, mikono","Shingo V","Vifungo vya shati mstari mmoja"],
-"Abaya":["Mwanamke","Zipu mbele","Mbele ndefu, mgongo, mikono, zipu","Shingo mviringo","Hakuna vifungo, zipu"],
-"Shati":["Mwanaume","Vifungo vya shati mbele","Mgongo na yoke, mbele, kola, mikono, cuff","Kola ya shati","Vifungo vya shati mstari mmoja"],
-"Suruali":["Mwanaume","Zipu ya suruali + hook","Miguu mbele/nyuma, mkanda, zipu, mifuko","Shingo mviringo","Hakuna vifungo, zipu"],
-"Shorts":["Mwanaume","Zipu ya suruali + hook","Miguu mifupi, mkanda, zipu","Shingo mviringo","Hakuna vifungo, zipu"],
-"Koti la suti":["Mwanaume","Koti: vifungo 2","Mgongo, mbele na lapel, kola, mikono, bitana","Notch lapel ya koti","Vifungo 2 katikati"],
-"Kaunda suti":["Mwanaume","Vifungo vya kaunda suti","Mgongo, mbele, kola, mikono, mifuko","Kola ya shati","Vifungo vya shati mstari mmoja"],
-"Suti kamili":["Mwanaume","Koti: vifungo 2","KOTI + SURUALI","Notch lapel ya koti","Vifungo 2 katikati"],
-"Kanzu":["Mwanaume","Vifungo vya kanzu","Mgongo mrefu, mbele, mikono, kola ndogo","Kola ndogo ya kanzu","Vifungo vya shati mstari mmoja"],
-"Overall":["Mwanamke","Zipu mbele","Bodice, suruali, mikanda, zipu","Shingo V","Hakuna vifungo, zipu"],
-"Suspender":["Mwanamke","Zipu mbele","Sketi/suruali, mikanda, zipu","Haina mikono, mikanda","Hakuna vifungo, zipu"],
-"Jacket":["Mwanaume","Zipu ya jacket","Mgongo, mbele, kola, mikono, bitana, zipu","Hood ya jacket","Hakuna vifungo, zipu"],
-"Tracksuit":["Mwanaume","Zipu ya jacket","Jacket + suruali ya elastic","Shingo mviringo","Hakuna vifungo, zipu"],
-"Uniform ya shule":["Mwanamke","Vifungo vya shati mbele","Shati + sketi/suruali","Kola ya shati","Vifungo vya shati mstari mmoja"],
-"Nguo ya harusi":["Mwanamke","Zipu nyuma","Bodice, sketi kubwa, mkia, bitana, zipu","Haina mikono, mikanda","Hakuna vifungo, zipu"]};
-const VIPIMO={
-"Koti la suti":[["bega","Bega"],["kifua","Kifua"],["kiuno","Kiuno"],["mkono","Mkono"],["urefu","Urefu wa koti"],["shingo","Shingo"]],
-"Suti kamili":[["bega","Bega"],["kifua","Kifua"],["kiuno","Kiuno cha koti"],["mkono","Mkono"],["urefu","Urefu wa koti"],["shingo","Shingo"],["kiunoSuruali","Kiuno cha suruali"],["nyonga","Nyonga"],["mguu","Urefu wa suruali"],["chini","Upana wa chini"]],
-"Suruali":[["kiuno","Kiuno"],["nyonga","Nyonga"],["mguu","Urefu wa mguu"],["paja","Paja"],["chini","Upana wa chini"]],
-"Shorts":[["kiuno","Kiuno"],["nyonga","Nyonga"],["mguu","Urefu wa shorts"],["chini","Upana wa chini"]],
-"Shati":[["bega","Bega"],["kifua","Kifua"],["mkono","Mkono"],["shingo","Shingo"],["urefu","Urefu wa shati"]],
-"Sketi":[["kiuno","Kiuno"],["nyonga","Nyonga"],["urefu","Urefu wa sketi"]]};
-const DESIGNS={
-"Koti la suti":[
-{t:"Koti jeusi",img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600",shingo:"Notch lapel ya koti",vifungo:"Vifungo 2 katikati",kufunga:"Koti: vifungo 2"},
-{t:"Six button",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600",shingo:"Peak lapel ya six button",vifungo:"Six button: safu mbili",kufunga:"Koti: six button"}],
-"Gauni":[
-{t:"Gauni jekundu",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",shingo:"Shingo V",vifungo:"Hakuna vifungo, zipu",kufunga:"Zipu nyuma"},
-{t:"Gauni la maua",img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600",shingo:"Shingo mviringo",vifungo:"Hakuna vifungo, zipu",kufunga:"Zipu nyuma"}]};
-DESIGNS["Suti kamili"]=DESIGNS["Koti la suti"];
-function vipimoVyaNguo(){return VIPIMO[nguo.value]||[["kifua","Kifua"],["kiuno","Kiuno"],["nyonga","Nyonga"],["urefu","Urefu"],["mkono","Mkono"],["bega","Bega"]];}
-function jijaze(){let a=AUTO[nguo.value];jinsia.value=a[0];kufunga.value=a[1];uchambuzi.innerText=a[2];shingoStyle.value=a[3];vifungoStyle.value=a[4];onyeshaDesigns();}
+const AUTO={"Gauni":["Mwanamke","Bodice, sketi, mikono, zipu"],
+"Koti la suti":["Mwanaume","Mgongo, mbele, kola, mikono, bitana"],
+"Suti kamili":["Mwanaume","KOTI + SURUALI"],
+"Shati":["Mwanaume","Mgongo, mbele, kola, mikono"],
+"Suruali":["Mwanaume","Miguu, mkanda, zipu"]};
+function jijaze(){let a=AUTO[nguo.value]||AUTO["Gauni"];jinsia.value=a[0];uchambuzi.innerText=a[1];onyeshaDesigns();}
 function fungua(id,btn){document.querySelectorAll(".sehemu").forEach(s=>s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");window.scrollTo(0,0);}
+
+/* KEY INAHIFADHIWA NA MFUMO */
+function hifadhiKey(){
+ if(!apiKey.value.trim()){alert("Bandika key kwanza");return;}
+ localStorage.setItem("geminiKey",apiKey.value.trim());
+ keyStatus.innerHTML="✅ Key imehifadhiwa. Hutaiandika tena kwenye browser hii.";
+ alert("Key imehifadhiwa!");
+}
+function somaKey(){
+ let k=localStorage.getItem("geminiKey")||"";
+ apiKey.value=k;
+ keyStatus.innerHTML=k?"✅ Key ipo imehifadhiwa tayari":"⚠️ Bado hujaweka key";
+}
 function ingia(){if(pass.value!=="1234"){alert("Password 1234");return;}
 login.style.display="none";main.style.display="block";karibu.innerText="Karibu "+fundi.value;
-apiKey.value=localStorage.getItem("geminiKey")||"";jijaze();onyeshaArchive();}
+somaKey();jijaze();onyeshaArchive();}
 function toka(){main.style.display="none";login.style.display="block";}
 function onyeshaPicha(e){let f=e.target.files[0];if(!f)return;aiStyle=null;
 uchambuziAI.innerHTML="Picha imewekwa. Bonyeza AI: CHAMBUA PICHA HII";
 let r=new FileReader();r.onload=()=>{pichaData=r.result;picha.src=pichaData;picha.style.display="block";};r.readAsDataURL(f);}
-
-/* AI INAYOSOMA PICHA */
 async function chambuaPicha(){
+ let key=(apiKey.value||localStorage.getItem("geminiKey")||"").trim();
  if(!pichaData){alert("Upload picha kwanza");return;}
- if(!apiKey.value){alert("Weka API key ya Gemini kwanza");return;}
- localStorage.setItem("geminiKey",apiKey.value);
+ if(!key){alert("Weka key kwanza, bonyeza HIFADHI KEY");return;}
+ localStorage.setItem("geminiKey",key);
  uchambuziAI.innerHTML="🤖 AI inaisoma picha, subiri...";
  try{
-  let base64=pichaData.split(",")[1];
-  let aina=pichaData.split(";")[0].split(":")[1];
-  let prompt=`Wewe ni fundi cherehani mtaalamu wa Tanzania. Angalia picha hii ya nguo kwa makini.
-Jibu kwa Kiswahili rahisi, JSON tu, bila markdown:
+  let base64=pichaData.split(",")[1],aina=pichaData.split(";")[0].split(":")[1];
+  let prompt=`Wewe ni fundi cherehani mtaalamu wa Tanzania. Angalia picha hii ya nguo.
+Jibu Kiswahili rahisi, JSON tu, bila markdown:
 {"nguo":"","jinsia":"Mwanamke au Mwanaume","shingo":"","mikono":"","umbo":"","mgongo":"","kufunga":"","vipande":[],"namna_ya_kukata":[],"namna_ya_kushona":[]}
-Eleza style halisi unayoiona: aina ya mikono, shingo, paneli za rangi au kitenge, mistari iliyopinda, mapambo, mpasuo, mkia.
-Vipande: orodhesha kila kipande cha kukata na kitambaa/rangi yake.
-Namna_ya_kukata: hatua za kukata vipande hivyo kama vinavyoonekana kwenye picha.
-Namna_ya_kushona: hatua za kuunganisha mpaka ikamilike kama picha.`;
-  let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+apiKey.value,{
+Eleza style halisi: mikono, shingo, paneli za rangi/kitenge, mistari iliyopinda, mapambo, mpasuo, mkia.
+Vipande: kila kipande cha kukata na kitambaa chake.`;
+  let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+key,{
    method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:aina,data:base64}}]}]})});
+   body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:aina,data:base64}}]}]})
+  });
   let j=await r.json();
   if(j.error){uchambuziAI.innerHTML="❌ "+j.error.message;return;}
-  let txt=j.candidates[0].content.parts[0].text.replace(/```json|```/g,"").trim();
-  aiStyle=JSON.parse(txt);
+  aiStyle=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,"").trim());
   if(aiStyle.jinsia)jinsia.value=aiStyle.jinsia;
-  uchambuziAI.innerHTML="<b>✅ AI imeisoma: "+aiStyle.nguo+"</b><br>"+
-   "Shingo: "+aiStyle.shingo+"<br>Mikono: "+aiStyle.mikono+
-   "<br>Umbo: "+aiStyle.umbo+"<br>Mgongo: "+aiStyle.mgongo+
-   "<br>Inafungwa: "+aiStyle.kufunga+
-   "<br><br><b>Vipande vya kukata:</b><br>- "+aiStyle.vipande.join("<br>- ")+
-   "<br><br>Sasa bonyeza kushoto: 📏 Nianzie wapi kupima";
- }catch(e){uchambuziAI.innerHTML="❌ Imeshindwa: "+e.message;}
+  uchambuziAI.innerHTML="<b>✅ AI imeisoma: "+aiStyle.nguo+"</b><br>Shingo: "+aiStyle.shingo+
+  "<br>Mikono: "+aiStyle.mikono+"<br>Umbo: "+aiStyle.umbo+"<br>Mgongo: "+aiStyle.mgongo+
+  "<br>Inafungwa: "+aiStyle.kufunga+"<br><br><b>Vipande:</b><br>- "+aiStyle.vipande.join("<br>- ")+
+  "<br><br>Sasa bonyeza 📏 Nianzie wapi kupima";
+ }catch(e){uchambuziAI.innerHTML="❌ "+e.message;}
 }
-function onyeshaDesigns(){let list=DESIGNS[nguo.value]||DESIGNS["Gauni"];
-designs.innerHTML=list.map((d,i)=>`<div class="design" onclick="chaguaDesign(${i})"><img src="${d.img}"><p style="padding:8px;margin:0"><b>${d.t}</b><br>${d.shingo}</p></div>`).join("");}
-function chaguaDesign(i){let d=(DESIGNS[nguo.value]||DESIGNS["Gauni"])[i];aiStyle=null;
-picha.src=d.img;picha.style.display="block";pichaData=d.img;shingoStyle.value=d.shingo;vifungoStyle.value=d.vifungo;kufunga.value=d.kufunga;
-fungua('vipimoSec');onyeshaVipimo();}
-function mchoro(aina,lebo){lebo=lebo||"";const L='fill="none" stroke="#111" stroke-width="2"';
-const mwili=(m,t)=>`<circle cx="150" cy="52" r="34" ${L}/><path d="M134 82 L134 104 M166 82 L166 104 M82 132 Q150 102 218 132 L226 270 L74 270 Z" ${L}/>${m}<text x="150" y="300" text-anchor="middle" font-weight="bold" font-size="16">${t} ${lebo}</text>`;
-const M={
-"pima-bega":mwili(`<line x1="82" y1="128" x2="218" y2="128" stroke="red" stroke-width="5"/>`,"Bega"),
-"pima-kifua":mwili(`<line x1="80" y1="165" x2="220" y2="165" stroke="red" stroke-width="5"/>`,"Kifua"),
-"pima-kiuno":mwili(`<line x1="78" y1="205" x2="222" y2="205" stroke="red" stroke-width="5"/>`,"Kiuno"),
-"pima-nyonga":mwili(`<line x1="76" y1="240" x2="224" y2="240" stroke="red" stroke-width="5"/>`,"Nyonga"),
-"pima-shingo":mwili(`<ellipse cx="150" cy="108" rx="42" ry="13" fill="none" stroke="red" stroke-width="5"/>`,"Shingo"),
-"pima-mkono":`<circle cx="115" cy="52" r="32" ${L}/><path d="M62 132 Q115 102 168 132 L252 242 L222 262 L158 168 L150 270 L72 270 Z" ${L}/><line x1="168" y1="132" x2="246" y2="250" stroke="red" stroke-width="5"/><text x="150" y="300" text-anchor="middle" font-weight="bold" font-size="16">Mkono ${lebo}</text>`,
-"pima-urefu":mwili(`<line x1="245" y1="125" x2="245" y2="270" stroke="red" stroke-width="5"/>`,"Urefu"),
-"pima-mguu":`<path d="M82 28 L218 28 L208 285 L166 285 L150 122 L134 285 L92 285 Z" ${L}/><line x1="238" y1="28" x2="238" y2="285" stroke="red" stroke-width="5"/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">Mguu ${lebo}</text>`,
-"kunja":`<rect x="35" y="55" width="230" height="200" ${L}/><line x1="150" y1="55" x2="150" y2="255" stroke="red" stroke-dasharray="8"/><text x="150" y="290" text-anchor="middle" font-weight="bold" font-size="16">Kunja kitambaa</text>`,
-"mgongo":`<path d="M118 28 Q150 44 182 28 L228 46 Q240 82 232 118 Q224 152 226 188 L232 288 L160 288 L150 208 L140 288 L68 288 L74 188 Q76 152 68 118 Q60 82 72 46 Z" fill="#fff" stroke="#111" stroke-width="3"/><line x1="150" y1="42" x2="150" y2="288" stroke="#2563eb" stroke-dasharray="7"/><line x1="66" y1="118" x2="234" y2="118" stroke="#999" stroke-dasharray="6"/><line x1="72" y1="188" x2="228" y2="188" stroke="#999" stroke-dasharray="6"/><text x="76" y="110" font-size="12">Kifua</text><text x="76" y="180" font-size="12">Kiuno</text><text x="132" y="22" font-size="12">Shingo</text><text x="150" y="312" text-anchor="middle" font-weight="bold" font-size="16">PATTERN YA MGONGO ${lebo}</text>`,
-"mbele-koti":`<path d="M82 32 L128 32 L150 118 L172 32 L218 32 L232 105 L238 285 L62 285 L68 105 Z" ${L}/><path d="M128 32 L150 118 L112 150 M172 32 L150 118 L188 150" ${L}/><circle cx="150" cy="195" r="6"/><circle cx="150" cy="228" r="6"/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">MBELE ZA KOTI ${lebo}</text>`,
-"mbele-six":`<path d="M72 32 L128 32 L150 95 L172 32 L228 32 L240 105 L242 285 L58 285 L60 105 Z" ${L}/><circle cx="112" cy="155" r="6"/><circle cx="188" cy="155" r="6"/><circle cx="112" cy="195" r="6"/><circle cx="188" cy="195" r="6"/><circle cx="112" cy="235" r="6"/><circle cx="188" cy="235" r="6"/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">SIX BUTTON ${lebo}</text>`,
-"bodice":`<path d="M98 32 Q150 62 202 32 L188 158 L112 158 Z" ${L}/><path d="M112 158 L188 158 L238 285 L62 285 Z" ${L}/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">BODICE + CHINI ${lebo}</text>`,
-"kola-koti":`<path d="M28 150 Q150 55 272 150 L258 198 Q150 112 42 198 Z" ${L}/><text x="150" y="245" text-anchor="middle" font-weight="bold" font-size="16">KOLA YA KOTI ${lebo}</text>`,
-"mkono":`<path d="M105 72 Q128 22 158 34 Q190 48 198 105 L208 282 L162 282 L150 150 L138 282 L92 282 Z" ${L}/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">MKONO ${lebo}</text>`,
-"sketi":`<path d="M82 52 L218 52 L248 285 L52 285 Z" ${L}/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">SKETI ${lebo}</text>`,
-"shona":`<rect x="62" y="48" width="176" height="220" ${L}/><line x1="62" y1="158" x2="238" y2="158" stroke="red" stroke-dasharray="9"/><text x="150" y="300" text-anchor="middle" font-weight="bold" font-size="16">Shona kwenye mstari</text>`,
-"kamili":`<path d="M62 62 L112 38 L150 138 L188 38 L238 62 L252 255 L218 260 L210 132 L214 285 L86 285 L90 132 L82 260 L48 255 Z" ${L}/><circle cx="150" cy="198" r="6"/><circle cx="150" cy="232" r="6"/><text x="150" y="308" text-anchor="middle" font-weight="bold" font-size="16">NGUO ILIYOKAMILIKA</text>`};
-return `<div class="mchoro"><svg viewBox="0 0 300 320">${M[aina]||M.shona}</svg></div>`;}
-function ainaYaKipimo(id){if(id.includes("kifua"))return"pima-kifua";if(id.includes("kiuno"))return"pima-kiuno";
-if(id==="nyonga")return"pima-nyonga";if(id==="bega")return"pima-bega";if(id==="mkono")return"pima-mkono";
-if(id==="shingo")return"pima-shingo";if(id==="mguu")return"pima-mguu";return"pima-urefu";}
-function onyeshaVipimo(){vipimoBox.innerHTML=vipimoVyaNguo().map((v,i)=>
-`<details ${i===0?"open":""}><summary>${i+1}. ${v[1]} 👇</summary>${mchoro(ainaYaKipimo(v[0]))}
-<label>Ulipima inchi ngapi?</label><input id="v_${v[0]}" type="number"></details>`).join("");}
-function chukua(){let o={jinsia:jinsia.value,umri:umri.value,nguo:nguo.value,kufunga:kufunga.value,shingo:shingoStyle.value,vifungo:vifungoStyle.value};
-for(let v of vipimoVyaNguo()){let el=document.getElementById("v_"+v[0]);
-if(!el||!el.value){alert("Nenda kupima kwanza: "+v[1]);fungua('vipimoSec');onyeshaVipimo();return null;}o[v[0]]=+el.value;}
-return o;}
-function hatuaHTML(h){return h.map((x,i)=>`<details ${i===0?"open":""}><summary>Hatua ${i+1}: ${x[0]} 👇</summary>${mchoro(x[1],x[3]||"")}<p>${x[2]}</p></details>`).join("");}
+const DESIGNS=[{t:"Gauni jekundu",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
+{t:"Koti jeusi",img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600"}];
+function onyeshaDesigns(){designs.innerHTML=DESIGNS.map((d,i)=>`<div class="design" onclick="chaguaDesign(${i})"><img src="${d.img}"><p style="padding:8px;margin:0"><b>${d.t}</b></p></div>`).join("");}
+function chaguaDesign(i){aiStyle=null;picha.src=DESIGNS[i].img;picha.style.display="block";pichaData=DESIGNS[i].img;fungua('vipimoSec');onyeshaVipimo();}
+function mchoro(t){return `<div class="mchoro"><svg viewBox="0 0 300 320"><path d="M98 32 Q150 62 202 32 L188 158 L112 158 Z M112 158 L188 158 L238 285 L62 285 Z" fill="none" stroke="#111" stroke-width="2"/><text x="150" y="308" text-anchor="middle" font-weight="bold">${t}</text></svg></div>`;}
+function onyeshaVipimo(){let v=[["kifua","Kifua"],["kiuno","Kiuno"],["nyonga","Nyonga"],["urefu","Urefu"],["mkono","Mkono"],["bega","Bega"]];
+vipimoBox.innerHTML=v.map((x,i)=>`<details ${i===0?"open":""}><summary>${i+1}. ${x[1]}</summary>${mchoro(x[1])}<label>Inchi ngapi?</label><input id="v_${x[0]}" type="number"></details>`).join("");}
+function chukua(){let o={nguo:nguo.value};
+for(let id of["kifua","kiuno","nyonga","urefu","mkono","bega"]){let el=document.getElementById("v_"+id);
+if(!el||!el.value){alert("Pima kwanza: "+id);fungua('vipimoSec');onyeshaVipimo();return null;}o[id]=+el.value;}return o;}
+function hatuaHTML(h){return h.map((s,i)=>`<details ${i===0?"open":""}><summary>Hatua ${i+1}</summary>${mchoro("Hatua "+(i+1))}<p>${s}</p></details>`).join("");}
 function kata(){let v=chukua();if(!v)return;
-if(aiStyle){
- let h=aiStyle.namna_ya_kukata.map((s,i)=>["Kukata "+(i+1),"bodice",s+"<br><b>Vipimo vya mteja:</b> kifua "+(v.kifua||"-")+", kiuno "+(v.kiuno||"-")+", nyonga "+(v.nyonga||"-")+", urefu "+(v.urefu||"-")+", mkono "+(v.mkono||"-"),""]);
- matokeo.innerHTML="<img src='"+pichaData+"' style='width:100%'>"+
- "<div class='hatuaKuu'><b>✂️ Kukata kama picha: "+aiStyle.nguo+"</b><br>Shingo: "+aiStyle.shingo+
- "<br>Mikono: "+aiStyle.mikono+"<br>Umbo: "+aiStyle.umbo+
- "<br><br><b>Vipande:</b><br>- "+aiStyle.vipande.join("<br>- ")+"</div>"+hatuaHTML(h);
- return;}
-let h=[["Kunja kitambaa","kunja","Kunja mara mbili.",""],
-["Kata MGONGO","mgongo","Bega "+(v.bega||"-")+", kifua "+(v.kifua||"-")+".",""],
-["Kata MBELE","bodice","Shingo: "+v.shingo+", vifungo: "+v.vifungo+".",""],
-["Kata MIKONO","mkono","Mkono "+(v.mkono||"-")+"in.",""],
-["Imekamilika","kamili","",""]];
-matokeo.innerHTML="<div class='hatuaKuu'><b>✂️ Kukata "+v.nguo+"</b><br>"+AUTO[v.nguo][2]+
-"<br><i>Hii ni ya kawaida. Upload picha na AI ichambue upate ya picha yenyewe.</i></div>"+hatuaHTML(h);}
+if(aiStyle){matokeo.innerHTML="<img src='"+pichaData+"' style='width:100%'>"+
+"<div class='hatuaKuu'><b>✂️ Kukata kama picha: "+aiStyle.nguo+"</b><br>Mikono: "+aiStyle.mikono+
+"<br>Vipande:<br>- "+aiStyle.vipande.join("<br>- ")+"</div>"+
+hatuaHTML(aiStyle.namna_ya_kukata.map(s=>s+"<br><b>Vipimo:</b> kifua "+v.kifua+", kiuno "+v.kiuno+", nyonga "+v.nyonga+", urefu "+v.urefu));return;}
+matokeo.innerHTML="<div class='hatuaKuu'><b>✂️ Kukata "+v.nguo+"</b></div>"+hatuaHTML(["Kunja kitambaa","Kata mgongo","Kata mbele","Kata mikono"]);}
 function shona(){let v=chukua();if(!v)return;
-if(aiStyle){
- let h=aiStyle.namna_ya_kushona.map((s,i)=>["Kushona "+(i+1),"shona",s,""]);
- matokeo.innerHTML="<img src='"+pichaData+"' style='width:100%'>"+
- "<div class='hatuaKuu'><b>🧵 Kushona kama picha: "+aiStyle.nguo+"</b></div>"+hatuaHTML(h);
- return;}
-matokeo.innerHTML="<div class='hatuaKuu'><b>🧵 Kushona "+v.nguo+"</b></div>"+
-hatuaHTML([["Unganisha vipande","shona","Shona mabega na pembeni.",""],["Imekamilika","kamili","Piga pasi.",""]]);}
-function tunza(){let v=chukua();if(!v)return;
-let d=JSON.parse(localStorage.getItem("nguoAI")||"[]");
-d.unshift({mteja:mteja.value||"Bila jina",nguo:aiStyle?aiStyle.nguo:v.nguo,tarehe:new Date().toLocaleString(),picha:pichaData,ai:aiStyle});
+if(aiStyle){matokeo.innerHTML="<img src='"+pichaData+"' style='width:100%'>"+
+"<div class='hatuaKuu'><b>🧵 Kushona kama picha: "+aiStyle.nguo+"</b></div>"+hatuaHTML(aiStyle.namna_ya_kushona);return;}
+matokeo.innerHTML=hatuaHTML(["Unganisha vipande","Piga pasi"]);}
+function tunza(){let v=chukua();if(!v)return;let d=JSON.parse(localStorage.getItem("nguoAI")||"[]");
+d.unshift({mteja:mteja.value||"Bila jina",nguo:aiStyle?aiStyle.nguo:v.nguo,tarehe:new Date().toLocaleString(),picha:pichaData});
 localStorage.setItem("nguoAI",JSON.stringify(d));alert("Imetunzwa!");fungua('archiveSec');onyeshaArchive();}
 function onyeshaArchive(){let d=JSON.parse(localStorage.getItem("nguoAI")||"[]");
-archive.innerHTML=d.length?d.map(x=>"<div class='step'><b>"+x.nguo+"</b><br>Mteja: "+x.mteja+"<br>"+x.tarehe+(x.picha?"<br><img src='"+x.picha+"'>":"")+"</div>").join(""):"<p>Hakuna nguo bado.</p>";}
+archive.innerHTML=d.length?d.map(x=>"<div class='step'><b>"+x.nguo+"</b><br>"+x.mteja+"<br>"+x.tarehe+(x.picha?"<br><img src='"+x.picha+"'>":"")+"</div>").join(""):"<p>Hakuna nguo bado.</p>";}
 </script></body></html>

@@ -24,6 +24,17 @@ summary{font-weight:bold}.mchoro{background:#f3ead8;border-radius:12px;padding:6
 <label>Jina lako</label><input id="fundi"><label>Password</label>
 <input id="pass" type="password" placeholder="1234">
 <button class="big" onclick="ingia()">INGIA</button></div>
+<script>
+function ingia(){
+ if(document.getElementById("pass").value!=="1234"){alert("Password 1234");return;}
+ document.getElementById("login").style.display="none";
+ document.getElementById("main").style.display="block";
+ document.getElementById("karibu").innerText="Karibu "+document.getElementById("fundi").value;
+ document.getElementById("apiKey").value=localStorage.getItem("geminiKey")||"";
+ if(typeof jijaze==="function")jijaze();
+ if(typeof testSupabase==="function")testSupabase();
+}
+</script>
 <div id="main"><div class="layout"><div class="sidebar">
 <h3 style="color:#f59e0b;text-align:center">FUNDI CHEREHANI</h3><p id="karibu"></p>
 <button onclick="fungua('pichaSec')">🖼️ Weka picha</button>
@@ -66,13 +77,6 @@ const SUPABASE_URL="https://skugygfmtnwsocmsqoql.supabase.co";
 const SUPABASE_ANON="sb_publishable_3IrA57I3zu8OrvOC5dwTgA_AVKtR6Fo";
 let pichaData="",aiStyle=null,nguoIliyochaguliwa=null;
 const H=()=>({"apikey":SUPABASE_ANON,"Authorization":"Bearer "+SUPABASE_ANON,"Content-Type":"application/json"});
-function ingia(){
- if(document.getElementById("pass").value!=="1234"){alert("Password 1234");return;}
- document.getElementById("login").style.display="none";
- document.getElementById("main").style.display="block";
- document.getElementById("karibu").innerText="Karibu "+document.getElementById("fundi").value;
- document.getElementById("apiKey").value=localStorage.getItem("geminiKey")||"";
- jijaze();testSupabase();}
 function toka(){document.getElementById("main").style.display="none";
  document.getElementById("login").style.display="block";}
 function fungua(id){document.querySelectorAll(".sehemu").forEach(s=>s.classList.remove("active"));
@@ -139,8 +143,10 @@ async function chambuaPicha(){
  +"MAPAMBO tu unayoyaona, hakuna ni []. USIBUNI. "
  +"mchoro: mgongo,mbele,kola,mkono,suruali,sketi,bodice,mkanda,pambo,paneli,zipu,mpasuo,mabega,kiuno,chini. "
  +"Usitumie nukuu ndani ya maelezo.";
+ let ainaPicha=pichaData.substring(5,pichaData.indexOf(";"));
+ let dataPicha=pichaData.substring(pichaData.indexOf(",")+1);
  let body=JSON.stringify({contents:[{parts:[{text:prompt},
- {inline_data:{mime_type:pichaData.split(";")[0].split(":")[1],data:pichaData.split(",[STRIPPED]
+ {inline_data:{mime_type:ainaPicha,data:dataPicha}}]}],
  generationConfig:{temperature:0.2,maxOutputTokens:8192,responseMimeType:"application/json"}});
  aiStyle=null;let kosa="";
  let models=["gemini-3.5-flash-lite","gemini-2.5-flash-lite","gemini-2.5-flash","gemini-2.0-flash"];

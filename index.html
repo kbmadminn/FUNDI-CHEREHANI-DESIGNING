@@ -140,16 +140,23 @@ async function chambuaPicha(){
  +"mchoro: mgongo,mbele,kola,mkono,suruali,sketi,bodice,mkanda,pambo,paneli,zipu,mpasuo,mabega,kiuno,chini. "
  +"Usitumie nukuu ndani ya maelezo.";
  let body=JSON.stringify({contents:[{parts:[{text:prompt},
- {inline_data:{mime_type:pichaData.split(";")[0].split(":")[1],data:pichaData.split(",")[1]}}]}],
+ {inline_data:{mime_type:pichaData.split(";")[0].split(":")[1],data:pichaData.split(",[STRIPPED]
  generationConfig:{temperature:0.2,maxOutputTokens:8192,responseMimeType:"application/json"}});
  aiStyle=null;let kosa="";
- for(let i=1;i<=2&&!aiStyle;i++){
-  document.getElementById("uchambuziAI").innerHTML="🤖 AI inasoma sifa halisi... "+i;
-  let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+key,
-  {method:"POST",headers:{"Content-Type":"application/json"},body});
-  let j=await r.json();if(j.error){kosa=j.error.message;break;}
-  try{aiStyle=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,""));}
-  catch(e){kosa=e.message;}}
+ let models=["gemini-3.5-flash-lite","gemini-2.5-flash-lite","gemini-2.5-flash","gemini-2.0-flash"];
+ for(let model of models){
+  if(aiStyle)break;
+  for(let i=1;i<=2&&!aiStyle;i++){
+   document.getElementById("uchambuziAI").innerHTML="🤖 AI inasoma sifa halisi... "+model;
+   try{
+    let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+key,
+    {method:"POST",headers:{"Content-Type":"application/json"},body});
+    let j=await r.json();
+    if(j.error){kosa=j.error.message;break;}
+    aiStyle=JSON.parse(j.candidates[0].content.parts[0].text.replace(/```json|```/g,""));
+   }catch(e){kosa=e.message;}
+  }
+ }
  if(!aiStyle){document.getElementById("uchambuziAI").innerHTML="❌ "+kosa;return;}
  let list=aiStyle.nguo_za_picha||[aiStyle];
  document.getElementById("uchambuziAI").innerHTML=list.map((n,i)=>

@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
+<html lang="sw"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FUNDI CHEREHANI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1622;color:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1622;color:#fff}
 label{display:block;margin:14px 0 5px;color:#ffd97a}
 input,select,textarea{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px}
 .big{width:100%;margin:12px 0;padding:15px;border:0;border-radius:14px;background:#2471a3;color:#fff;font-size:16px;font-weight:bold}
@@ -15,14 +12,12 @@ input,select,textarea{width:100%;padding:13px;border:0;border-radius:12px;font-s
 .step{background:#162636;padding:15px;border-radius:14px;margin:12px 0;line-height:1.6}
 .step svg{width:100%;background:#fff;border-radius:12px;margin:10px 0}
 #loginSec{max-width:420px;margin:0 auto;padding:36px 22px;text-align:center}
-#loginSec h1{color:orange}
-#main{display:none}
+#loginSec h1{color:orange}#main{display:none}
 nav{position:fixed;left:0;top:0;bottom:0;width:96px;background:#0b1622;border-right:3px solid orange;padding:10px 6px;overflow-y:auto;z-index:5}
 nav h3{color:orange;margin:4px 0 14px;font-size:16px}
 nav button{width:100%;margin:5px 0;padding:11px 2px;border:0;border-radius:12px;background:#1c2b3a;color:#fff;font-size:13px}
 nav button.active{background:orange;color:#111;font-weight:bold}
-main{margin-left:96px;padding:14px}
-.sehemu{display:none}
+main{margin-left:96px;padding:14px}.sehemu{display:none}
 .sehemu.active{display:block;animation:ingia .35s ease}
 @keyframes ingia{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .kadi{background:#162636;border-radius:14px;margin:12px 0;overflow:hidden}
@@ -31,61 +26,52 @@ main{margin-left:96px;padding:14px}
 .kadi.funguka .kadiMwili{max-height:4000px}
 .kadiNdani{padding:0 15px 15px;line-height:1.65}
 .badge{background:#e74c3c;color:#fff;border-radius:50%;padding:1px 7px;font-size:12px;font-weight:bold}
-</style>
-</head>
-<body>
-<div id="loginSec">
-<h1>🧵 FUNDI CHEREHANI</h1>
-<p>Ingia kwa akaunti yako</p>
-<label>Jina la mtumiaji</label>
-<input id="loginJina" placeholder="mfano: admin">
-<label>Nenosiri</label>
-<input id="loginNenosiri" type="password" placeholder="Nenosiri lako la siri">
-<button class="big green" onclick="ingia()">INGIA</button>
-<div id="loginStatus"></div>
-</div>
-<div id="main">
-<nav id="menu"></nav>
-<main>
-<div id="noticeSec" class="sehemu"></div>
-<div id="pichaSec" class="sehemu"></div>
-<div id="vipimoSec" class="sehemu"></div>
-<div id="kukataSec" class="sehemu"></div>
-<div id="kushonaSec" class="sehemu"></div>
-<div id="supaSec" class="sehemu"></div>
-<div id="darasaSec" class="sehemu"></div>
-<div id="archiveSec" class="sehemu"></div>
+.noticeMpya{border-left:6px solid orange}
+</style></head><body>
+<div id="loginSec"><h1>🧵 FUNDI CHEREHANI</h1><p>Ingia kwa akaunti yako</p>
+<label>Jina la mtumiaji</label><input id="loginJina" placeholder="mfano: admin">
+<label>Nenosiri</label><input id="loginNenosiri" type="password" placeholder="Nenosiri lako la siri">
+<button class="big green" onclick="ingia()">INGIA</button><div id="loginStatus"></div></div>
+<div id="main"><nav id="menu"></nav><main>
+<div id="noticeSec" class="sehemu"></div><div id="pichaSec" class="sehemu"></div>
+<div id="vipimoSec" class="sehemu"></div><div id="kukataSec" class="sehemu"></div>
+<div id="kushonaSec" class="sehemu"></div><div id="supaSec" class="sehemu"></div>
+<div id="darasaSec" class="sehemu"></div><div id="archiveSec" class="sehemu"></div>
 <div id="watumiajiSec" class="sehemu"></div>
-</main>
-</div>
+</main></div>
 <script>
-const MENU=[
- ["noticeSec","🔔 Notice","notice"],["pichaSec","🖼️ Weka picha","picha"],
- ["vipimoSec","📏 Kupima","kupima"],["kukataSec","✂️ Kukata","kukata"],
- ["kushonaSec","🧵 Kushona","kushona"],["supaSec","💾 Supabase","supabase"],
- ["darasaSec","🎓 Darasa","darasa"],["archiveSec","📁 Tulizoshona","archive"],
- ["watumiajiSec","👥 Watumiaji","watumiaji"]];
-const RUHUSA=[
- ["notice","Notice"],["picha","Weka picha"],["kupima","Kupima"],
- ["kukata","Kukata"],["kushona","Kushona"],["supabase","Supabase"],
- ["darasa","Darasa"],["archive","Tulizoshona"],["bei","Bei na madeni"],
- ["watumiaji","Watumiaji na access"]];
+const MENU=[["noticeSec","🔔 Notice","notice"],["pichaSec","🖼️ Weka picha","picha"],
+["vipimoSec","📏 Kupima","kupima"],["kukataSec","✂️ Kukata","kukata"],
+["kushonaSec","🧵 Kushona","kushona"],["supaSec","💾 Supabase","supabase"],
+["darasaSec","🎓 Darasa","darasa"],["archiveSec","📁 Tulizoshona","archive"],
+["watumiajiSec","👥 Watumiaji","watumiaji"]];
+const RUHUSA=[["notice","Notice"],["picha","Weka picha"],["kupima","Kupima"],
+["kukata","Kukata"],["kushona","Kushona"],["supabase","Supabase"],["darasa","Darasa"],
+["archive","Tulizoshona"],["bei","Bei na madeni"],["watumiaji","Watumiaji na access"]];
 let mtumiajiSasa=null;
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h;}
 function watumiaji(){return JSON.parse(localStorage.getItem("fundiUsers")||"[]");}
 function hifadhiWatumiaji(w){localStorage.setItem("fundiUsers",JSON.stringify(w));}
-function anaRuhusa(u){
- if(!mtumiajiSasa)return false;
+function anaRuhusa(u){if(!mtumiajiSasa)return false;
  if(mtumiajiSasa.aina==="admin")return true;
  return (mtumiajiSasa.ruhusa||[]).includes(u);}
-function anaRuhusaNote(id){
- if(!mtumiajiSasa)return false;
+function anaRuhusaNote(id){if(!mtumiajiSasa)return false;
  if(mtumiajiSasa.aina==="admin")return true;
  return (mtumiajiSasa.notes||[]).includes(id);}
+function noticeZote(){return JSON.parse(localStorage.getItem("fundiNotice")||"[]");}
+function hifadhiNotice(n){localStorage.setItem("fundiNotice",JSON.stringify(n));}
+function noticeZangu(){if(!mtumiajiSasa)return[];
+ return noticeZote().filter(n=>mtumiajiSasa.aina==="admin"
+ ||n.kwa==="wote"||n.kwa===mtumiajiSasa.jina);}
+function noticeAmbazoSijasoma(){return noticeZangu()
+ .filter(n=>!(n.wasomaji||[]).includes(mtumiajiSasa.jina)).length;}
 function jengaMenu(){
+ let idadi=anaRuhusa("notice")?noticeAmbazoSijasoma():0;
  document.getElementById("menu").innerHTML="<h3>FUNDI CHEREHANI</h3>"
  +MENU.filter(m=>anaRuhusa(m[2])).map(m=>
- '<button id="btn-'+m[0]+'" onclick="fungua(\''+m[0]+'\')">'+m[1]+'</button>').join("")
+ '<button id="btn-'+m[0]+'" onclick="fungua(\''+m[0]+'\')">'+m[1]
+ +(m[0]==="noticeSec"&&idadi?' <span class="badge">'+idadi+'</span>':'')
+ +'</button>').join("")
  +'<button class="red" onclick="toka()">🚪 Toka</button>';}
 function fungua(id){
  document.querySelectorAll(".sehemu").forEach(s=>s.classList.remove("active"));
@@ -93,36 +79,84 @@ function fungua(id){
  document.getElementById(id).classList.add("active");
  let b=document.getElementById("btn-"+id);if(b)b.classList.add("active");
  if(id==="watumiajiSec")jengaWatumiaji();
+ if(id==="noticeSec")jengaNotice();
  window.scrollTo(0,0);}
-function angaliaLogin(){
- if(!watumiaji().length)
-  document.getElementById("loginStatus").innerHTML=
-  '<div class="box">👑 <b>Mara ya kwanza:</b> andika jina na nenosiri '
-  +'unavyotaka viwe vya <b>admin</b>, halafu bonyeza INGIA.</div>';}
+function angaliaLogin(){if(!watumiaji().length)
+ document.getElementById("loginStatus").innerHTML=
+ '<div class="box">👑 <b>Mara ya kwanza:</b> andika jina na nenosiri '
+ +'unavyotaka viwe vya <b>admin</b>, halafu bonyeza INGIA.</div>';}
 function ingia(){
  let jina=document.getElementById("loginJina").value.trim().toLowerCase();
  let pass=document.getElementById("loginNenosiri").value;
  if(!jina||pass.length<4){alert("Andika jina na nenosiri la herufi 4 au zaidi");return;}
  let w=watumiaji();
- if(!w.length){
-  if(!confirm("Utengeneze admin '"+jina+"'?"))return;
+ if(!w.length){if(!confirm("Utengeneze admin '"+jina+"'?"))return;
   w=[{jina:jina,pass:hash(pass),aina:"admin",ruhusa:[],notes:[]}];
   hifadhiWatumiaji(w);}
  let u=w.find(x=>x.jina===jina&&x.pass===hash(pass));
  if(!u){document.getElementById("loginStatus").innerHTML=
   '<div class="box">❌ Jina au nenosiri si sahihi. Huwezi kuingia.</div>';return;}
- mtumiajiSasa=u;
- document.getElementById("loginNenosiri").value="";
+ mtumiajiSasa=u;document.getElementById("loginNenosiri").value="";
  document.getElementById("loginSec").style.display="none";
- document.getElementById("main").style.display="block";
- jengaMenu();
+ document.getElementById("main").style.display="block";jengaMenu();
  let yaKwanza=MENU.find(m=>anaRuhusa(m[2]));
  if(yaKwanza)fungua(yaKwanza[0]);
  else alert("Huna ruhusa ya sehemu yoyote. Mwambie admin akuruhusu.");}
 function toka(){mtumiajiSasa=null;
  document.getElementById("main").style.display="none";
- document.getElementById("loginSec").style.display="block";
- angaliaLogin();}
+ document.getElementById("loginSec").style.display="block";angaliaLogin();}
+function jengaNotice(){
+ let box=document.getElementById("noticeSec");
+ if(!anaRuhusa("notice")){
+  box.innerHTML='<div class="box">⛔ Huna ruhusa ya Notice.</div>';return;}
+ let html='<div class="box"><b>🔔 Notice</b><br>Karibu, '
+ +mtumiajiSasa.jina+' ('+mtumiajiSasa.aina+')</div>';
+ if(mtumiajiSasa.aina==="admin"){
+  html+='<label>Kichwa cha notice</label>'
+  +'<input id="noticeKichwa" placeholder="mfano: Kazi ya kesho">'
+  +'<label>Ujumbe</label>'
+  +'<textarea id="noticeUjumbe" rows="3" placeholder="mfano: Kesho tunashona suti, fika saa 2"></textarea>'
+  +'<label>Itumwe kwa nani?</label><select id="noticeKwa">'
+  +'<option value="wote">Wote</option>'
+  +watumiaji().filter(u=>u.aina!=="admin").map(u=>
+   '<option value="'+u.jina+'">'+u.jina+' tu</option>').join("")
+  +'</select><button class="big green" onclick="tumaNotice()">📨 TUMA NOTICE</button>';}
+ let zangu=noticeZangu().slice().reverse();
+ html+=zangu.length?zangu.map(n=>{
+  let imesomwa=(n.wasomaji||[]).includes(mtumiajiSasa.jina);
+  return '<div class="step '+(imesomwa?"":"noticeMpya")+'"><b>'
+  +(imesomwa?"":"🆕 ")+n.kichwa+'</b><br>'+n.ujumbe
+  +'<br><small>Kutoka: '+n.kutoka+' | Kwa: '+(n.kwa==="wote"?"wote":n.kwa)
+  +' | '+n.tarehe+'</small>'
+  +(mtumiajiSasa.aina==="admin"
+   ?'<br><small>Wamesoma: '+((n.wasomaji||[]).join(", ")||"hakuna bado")+'</small>'
+    +'<button class="big red" onclick="futaNotice('+n.id+')">🗑️ FUTA</button>'
+   :imesomwa?'<br><small>✅ Umesoma</small>'
+   :'<button class="big green" onclick="somaNotice('+n.id+')">✅ NIMESOMA</button>')
+  +'</div>';}).join("")
+ :'<div class="step">Hakuna notice bado.</div>';
+ box.innerHTML=html;}
+function tumaNotice(){
+ let kichwa=document.getElementById("noticeKichwa").value.trim();
+ let ujumbe=document.getElementById("noticeUjumbe").value.trim();
+ if(!kichwa||!ujumbe){alert("Jaza kichwa na ujumbe");return;}
+ let n=noticeZote();
+ n.push({id:Date.now(),kichwa:kichwa,ujumbe:ujumbe,
+  kwa:document.getElementById("noticeKwa").value,
+  kutoka:mtumiajiSasa.jina,wasomaji:[mtumiajiSasa.jina],
+  tarehe:new Date().toLocaleString()});
+ hifadhiNotice(n);jengaNotice();jengaMenu();
+ alert("✅ Notice imetumwa");}
+function somaNotice(id){
+ let n=noticeZote(),x=n.find(v=>v.id===id);
+ if(x&&!x.wasomaji.includes(mtumiajiSasa.jina))x.wasomaji.push(mtumiajiSasa.jina);
+ hifadhiNotice(n);jengaNotice();jengaMenu();
+ let b=document.getElementById("btn-noticeSec");if(b)b.classList.add("active");}
+function futaNotice(id){
+ if(!confirm("Uifute notice hii?"))return;
+ hifadhiNotice(noticeZote().filter(n=>n.id!==id));
+ jengaNotice();jengaMenu();
+ let b=document.getElementById("btn-noticeSec");if(b)b.classList.add("active");}
 function jengaWatumiaji(){
  let box=document.getElementById("watumiajiSec");
  if(!anaRuhusa("watumiaji")){
@@ -134,18 +168,15 @@ function jengaWatumiaji(){
  +RUHUSA.filter(r=>r[0]!=="watumiaji").map(r=>
  '<label><input type="checkbox" class="ruhusaMpya" value="'+r[0]+'" style="width:auto"> '+r[1]+'</label>').join("")
  +'<button class="big green" onclick="ongezaUser()">➕ ONGEZA USER</button>'
- +'<div id="orodhaUsers"></div>';
- onyeshaUsers();}
+ +'<div id="orodhaUsers"></div>';onyeshaUsers();}
 function ongezaUser(){
  let jina=document.getElementById("userJina").value.trim().toLowerCase();
- let pass=document.getElementById("userPass").value;
- let w=watumiaji();
+ let pass=document.getElementById("userPass").value;let w=watumiaji();
  if(!jina||pass.length<4){alert("Jaza jina na nenosiri la herufi 4+");return;}
  if(w.some(x=>x.jina===jina)){alert("Jina hilo lipo tayari");return;}
  let ruhusa=[...document.querySelectorAll(".ruhusaMpya:checked")].map(c=>c.value);
  w.push({jina:jina,pass:hash(pass),aina:"user",ruhusa:ruhusa,notes:[]});
- hifadhiWatumiaji(w);jengaWatumiaji();
- alert("✅ User "+jina+" ameongezwa");}
+ hifadhiWatumiaji(w);jengaWatumiaji();alert("✅ User "+jina+" ameongezwa");}
 function onyeshaUsers(){
  document.getElementById("orodhaUsers").innerHTML=watumiaji().map((u,i)=>
  '<div class="step"><b>'+u.jina+'</b> ('+u.aina+')<br>'
@@ -156,18 +187,13 @@ function onyeshaUsers(){
  +' onchange="badiliRuhusa('+i+',\''+r[0]+'\',this.checked)"> '+r[1]+'</label>').join("")
  +'<button class="big red" onclick="futaUser('+i+')">🗑️ FUTA USER</button>')
  +'</div>').join("");}
-function badiliRuhusa(i,r,on){
- let w=watumiaji();w[i].ruhusa=w[i].ruhusa||[];
+function badiliRuhusa(i,r,on){let w=watumiaji();w[i].ruhusa=w[i].ruhusa||[];
  if(on&&!w[i].ruhusa.includes(r))w[i].ruhusa.push(r);
- if(!on)w[i].ruhusa=w[i].ruhusa.filter(x=>x!==r);
- hifadhiWatumiaji(w);}
+ if(!on)w[i].ruhusa=w[i].ruhusa.filter(x=>x!==r);hifadhiWatumiaji(w);}
 function futaUser(i){let w=watumiaji();
  if(!confirm("Umfute "+w[i].jina+"?"))return;
  w.splice(i,1);hifadhiWatumiaji(w);jengaWatumiaji();}
-MENU.forEach(m=>{
- document.getElementById(m[0]).innerHTML=
+MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();
-</script>
-</body>
-</html>
+</script></body></html>

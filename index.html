@@ -336,7 +336,53 @@ function badiliRuhusa(i,r,on){let w=watumiaji();w[i].ruhusa=w[i].ruhusa||[];
 function futaUser(i){let w=watumiaji();
  if(!confirm("Umfute "+w[i].jina+"?"))return;
  w.splice(i,1);hifadhiWatumiaji(w);jengaWatumiaji();}
-MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
+let vipimoSasa=null;
+const VIPIMO=[
+["kifua","Kifua (cm)","koti"],["kiuno","Kiuno (cm)","koti"],
+["nyonga","Nyonga (cm)","koti"],["bega","Bega (cm)","koti"],
+["mkono","Urefu wa mkono (cm)","koti"],["shingo","Shingo (cm)","koti"],
+["urefuJuu","Urefu wa juu (cm)","koti"],
+["kiunoSuruali","Kiuno cha suruali (cm)","suruali"],
+["nyongaSuruali","Nyonga ya suruali (cm)","suruali"],
+["paja","Paja (cm)","suruali"],["urefuSuruali","Urefu wa suruali (cm)","suruali"],
+["chiniMguu","Chini ya mguu (cm)","suruali"]];
+function jengaVipimo(){
+ let box=document.getElementById("vipimoSec");
+ if(!anaRuhusa("kupima")){box.innerHTML='<div class="box">⛔ Huna ruhusa ya Kupima.</div>';return;}
+ let n=nguoIliyochaguliwa;
+ if(!n){box.innerHTML='<div class="box">⚠️ Kwanza nenda <b>Weka picha</b>, '
+ +'chagua nguo au chambua picha, bonyeza <b>NASHONA HII</b>.</div>';return;}
+ let sehemu=n.sehemu_zinazoonekana;
+ box.innerHTML='<div class="box"><b>📏 Kupima: '+n.nguo+'</b> ('+n.jinsia+')<br>'
+ +'Kinachoshonwa: '+sehemu.join(", ")+' | Kola: '+n.aina_kola
+ +' | Vifungo: '+n.idadi_vifungo+' | Piping: '+(n.piping?"ipo":"hakuna")+'</div>'
+ +'<label>Jina la mteja</label><input id="mteja" placeholder="mfano: Juma Ally">'
+ +'<label>Simu ya mteja</label><input id="simuMteja" placeholder="07XX XXX XXX">'
+ +VIPIMO.filter(v=>sehemu.includes(v[2])||sehemu.includes("juu")&&v[2]==="koti")
+ .map(v=>'<label>'+v[1]+'</label><input id="v_'+v[0]
+ +'" type="number" step="0.5" placeholder="cm">').join("")
+ +'<label>Maelezo ya ziada</label><textarea id="maelezoVipimo" rows="2" '
+ +'placeholder="mfano: anapenda ibane kidogo"></textarea>'
+ +'<button class="big green" onclick="hifadhiVipimo()">💾 HIFADHI VIPIMO</button>'
+ +'<div id="vipimoStatus"></div>';}
+function hifadhiVipimo(){
+ let n=nguoIliyochaguliwa,v={},kosekana=[];
+ VIPIMO.forEach(x=>{let el=document.getElementById("v_"+x[0]);
+  if(el){v[x[0]]=+el.value||0;if(!v[x[0]])kosekana.push(x[1]);}});
+ if(kosekana.length){alert("Jaza vipimo hivi:\n"+kosekana.join("\n"));return;}
+ vipimoSasa={mteja:document.getElementById("mteja").value.trim()||"Mteja",
+  simu:document.getElementById("simuMteja").value.trim(),
+  maelezo:document.getElementById("maelezoVipimo").value.trim(),
+  nguo:n,vipimo:v,tarehe:new Date().toLocaleString()};
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]");
+ zote.push(vipimoSasa);localStorage.setItem("fundiKazi",JSON.stringify(zote));
+ document.getElementById("vipimoStatus").innerHTML=
+ '<div class="step">✅ Vipimo vya <b>'+vipimoSasa.mteja+'</b> vimehifadhiwa.<br>'
+ +Object.keys(v).map(k=>k+": <b>"+v[k]+" cm</b>").join("<br>")
+ +'<button class="big orange" onclick="fungua(\'kukataSec\')">✂️ NENDA KUKATA</button></div>';}
+const funguaYaZamani=fungua;
+fungua=function(id){funguaYaZamani(id);
+ if(id==="vipimoSec")jengaVipimo();};MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();
 </script></body></html>

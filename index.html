@@ -578,7 +578,16 @@ jengaArchive=function(){jengaArchiveYaZamani();
  let b=document.getElementById("archiveSec");
  if(b.innerText.includes("FUNGUA TENA"))
   b.innerHTML+='<button class="big red" onclick="futaZote()">🗑️ FUTA KAZI ZOTE</button>';};
- MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
+const DARASA=[
+{level:"LEVEL 1 - Msingi",kichwa:"1. Vifaa vya fundi",
+maelezo:"Tepu, mkasi mkubwa wa kitambaa, mkasi mdogo wa uzi, chaki, rula, pini, sindano, pasi.<br><b>Sheria:</b> mkasi wa kitambaa usikate karatasi, utapoteza makali."},
+{level:"LEVEL 1 - Msingi",kichwa:"2. Mashine na uzi",
+maelezo:"Jaza uzi juu na bobbin chini. Tension ikiwa kali uzi unakatika, ikiwa legevu mishono inalegea.<br>Jaribu kwenye kipande cha kitambaa kwanza."},
+{level:"LEVEL 1 - Msingi",kichwa:"3. Mishono ya msingi",
+maelezo:"<b>Mnyoofu:</b> kuunganisha vipande.<br><b>Overlock:</b> kuzuia kuchanika pembeni.<br><b>Wa siri:</b> kumalizia chini.<br>Acha inchi 0.5 ya kushonea."},
+{level:"LEVEL 1 - Msingi",kichwa:"4. Kupima kwa inchi",
+maelezo:"<b>Kifua:</b> sehemu pana zaidi, tepu usawa.<br><b>Kiuno:</b> sehemu nyembamba, kidole kimoja ndani.<br><b>Bega:</b> mfupa hadi mfupa.<br><b>Mkono:</b> bega hadi kifundo, umekunjwa kidogo.<br><b>Shingo:</b> ongeza 0.5.<br><b>Koti la mwanaume halina nyonga.</b>"}];
+MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();
 </script></body></html>

@@ -627,6 +627,22 @@ jengaDarasa=function(){
   if(kadi){kadi.style.display="none";kadi.parentNode.appendChild(chumba);}
   else document.body.appendChild(chumba);}
  jengaDarasaYaZamani();};
+ jengaDarasa=function(){
+ document.querySelectorAll("div").forEach(d=>{
+  if(d.style.display=="none"&&d.innerText&&
+   d.innerText.includes("Sehemu hii"))d.style.display="";});
+ let kadi=[...document.querySelectorAll("div")]
+  .filter(d=>d.innerText&&d.innerText.includes("Sehemu hii itajazwa"))
+  .sort((a,b)=>a.innerText.length-b.innerText.length)[0];
+ if(kadi){kadi.id="darasaSec";kadi.className="";}
+ const b=document.getElementById("darasaSec");
+ if(!b)return;
+ let h="<h2>🎓 Darasa la Ushonaji</h2>",mwisho="";
+ DARASA.forEach(s=>{
+  if(s.level!=mwisho){mwisho=s.level;
+   h+='<div class="card"><h3>'+s.level+'</h3></div>';}
+  h+='<div class="step"><b>'+s.kichwa+'</b><br>'+s.maelezo+'</div>';});
+ b.innerHTML=h;};
  MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

@@ -418,6 +418,83 @@ function jengaVipimo(){
  +'<label>Maelezo ya ziada</label><textarea id="maelezoVipimo" rows="2"></textarea>'
  +'<button class="big green" onclick="hifadhiVipimo()">💾 HIFADHI VIPIMO</button>'
  +'<div id="vipimoStatus"></div>';}
+VIPIMO.forEach(v=>{v[1]=v[1].replace("(cm)","(inchi)");});
+function jengaVipimo(){
+ let box=document.getElementById("vipimoSec");
+ if(!anaRuhusa("kupima")){box.innerHTML='<div class="box">⛔ Huna ruhusa ya Kupima.</div>';return;}
+ if(!nguoIliyochaguliwa)nguoIliyochaguliwa={nguo:"Kaunda",jinsia:"Mwanaume",
+  sehemu_zinazoonekana:["koti","suruali"],aina_kola:"mandarin",
+  idadi_vifungo:5,piping:false,rangi:"#7fb069",mikono:"",umbo:"",
+  mapambo:[],vipande:[],namna_ya_kukata:[],namna_ya_kushona:[]};
+ let n=nguoIliyochaguliwa,sehemu=n.sehemu_zinazoonekana;
+ box.innerHTML='<div class="box"><b>📏 Kupima kwa INCHI</b></div>'
+ +'<label>Aina ya nguo</label><select id="vNguo" onchange="badiliNguoVipimo()">'
+ +["Gauni","Suti","Kaunda","Shati","Suruali","Sketi","Blouse","Kanzu","Abaya","Jumpsuit","Overall","Jacket","Tracksuit","Shorts","Uniform"]
+ .map(x=>'<option '+(x===n.nguo?"selected":"")+'>'+x+'</option>').join("")+'</select>'
+ +'<label>Jinsia</label><select id="vJinsia" onchange="badiliNguoVipimo()">'
+ +["Mwanamke","Mwanaume"].map(x=>'<option '+(x===n.jinsia?"selected":"")+'>'+x+'</option>').join("")+'</select>'
+ +'<label>Kinachoshonwa</label><select id="vSehemu" onchange="badiliNguoVipimo()">'
+ +[["koti","Juu / koti tu"],["koti,suruali","Koti na suruali"],
+ ["suruali","Suruali tu"],["juu","Gauni / kanzu / abaya"]]
+ .map(x=>'<option value="'+x[0]+'" '+(x[0]===sehemu.join(",")?"selected":"")+'>'+x[1]+'</option>').join("")+'</select>'
+ +'<div class="box"><b>'+n.nguo+'</b> ('+n.jinsia+') | Kola: '+n.aina_kola
+ +' | Vifungo: '+n.idadi_vifungo+' | Piping: '+(n.piping?"ipo":"hakuna")+'</div>'
+ +'<label>Jina la mteja</label><input id="mteja" placeholder="mfano: Juma Ally">'
+ +'<label>Simu ya mteja</label><input id="simuMteja" placeholder="07XX XXX XXX">'
+ +VIPIMO.filter(v=>(sehemu.includes(v[2])||sehemu.includes("juu")&&v[2]==="koti")
+  &&!(n.jinsia==="Mwanaume"&&v[0]==="nyonga"))
+ .map(v=>'<label>'+v[1]+'</label><input id="v_'+v[0]
+ +'" type="number" step="0.25" placeholder="inchi">').join("")
+ +'<label>Maelezo ya ziada</label><textarea id="maelezoVipimo" rows="2"></textarea>'
+ +'<button class="big green" onclick="hifadhiVipimo()">💾 HIFADHI VIPIMO</button>'
+ +'<div id="vipimoStatus"></div>';}
+ function mchoro(aina,rangi){
+ let s='fill="'+rangi+'" stroke="#111" stroke-width="3"';
+ let maumbo={
+ mgongo:'<path d="M70 20 L130 20 L150 45 L140 190 L60 190 L50 45 Z" '+s+'/>',
+ mbele:'<path d="M70 20 Q100 55 130 20 L150 45 L140 190 L60 190 L50 45 Z" '+s+'/><line x1="100" y1="45" x2="100" y2="190" stroke="#111" stroke-width="2"/>',
+ mkono:'<path d="M60 30 Q100 5 140 30 L130 190 L70 190 Z" '+s+'/>',
+ kola:'<path d="M30 90 Q100 30 170 90 L170 120 Q100 60 30 120 Z" '+s+'/>',
+ suruali:'<path d="M55 15 L145 15 L150 195 L112 195 L100 80 L88 195 L50 195 Z" '+s+'/>',
+ sketi:'<path d="M65 20 L135 20 L165 190 L35 190 Z" '+s+'/>',
+ pambo:'<rect x="45" y="55" width="110" height="85" rx="10" '+s+'/>',
+ mkanda:'<rect x="20" y="80" width="160" height="35" '+s+'/>',
+ paneli:'<path d="M75 15 L125 15 L140 195 L60 195 Z" '+s+'/>',
+ zipu:'<rect x="85" y="15" width="30" height="180" '+s+'/>',
+ mabega:'<path d="M35 70 L100 35 L165 70 L165 115 L35 115 Z" '+s+'/>',
+ chini:'<path d="M35 60 L165 60 L165 125 L35 125 Z" '+s+'/><line x1="35" y1="105" x2="165" y2="105" stroke="#fff" stroke-dasharray="7 5" stroke-width="3"/>'};
+ return '<svg viewBox="0 0 200 210">'+(maumbo[aina]||maumbo.paneli)+'</svg>';}
+function hesabuKukata(v,n){
+ let k=v.kifua||38,ki=v.kiuno||32;
+ return {mgongo:(k/4+1).toFixed(1),mbele:(k/4+1.5).toFixed(1),
+ kiunoMbele:(ki/4+1).toFixed(1),shingo:((v.shingo||15)/6).toFixed(1),
+ bega:((v.bega||18)/2).toFixed(1),kwapa:(k/4-1).toFixed(1),
+ surualiMbele:(((v.nyongaSuruali||(v.kiunoSuruali||32)+6))/4+0.5).toFixed(1),
+ surualiNyuma:(((v.nyongaSuruali||(v.kiunoSuruali||32)+6))/4+1).toFixed(1)};}
+function jengaKukata(){
+ let box=document.getElementById("kukataSec");
+ if(!anaRuhusa("kukata")){box.innerHTML='<div class="box">⛔ Huna ruhusa ya Kukata.</div>';return;}
+ let kazi=vipimoSasa||JSON.parse(localStorage.getItem("fundiKazi")||"[]").slice(-1)[0];
+ if(!kazi){box.innerHTML='<div class="box">⚠️ Kwanza nenda <b>Kupima</b>, jaza vipimo, bonyeza HIFADHI VIPIMO.</div>';return;}
+ vipimoSasa=kazi;let n=kazi.nguo,v=kazi.vipimo,h=hesabuKukata(v,n);
+ let hatua=(n.namna_ya_kukata&&n.namna_ya_kukata.length)?n.namna_ya_kukata:hatuaManual("koti",n.aina_kola);
+ box.innerHTML='<div class="box"><b>✂️ Kukata: '+n.nguo+'</b> ya '+kazi.mteja
+ +'<br>Kifua '+v.kifua+'" | Kiuno '+v.kiuno+'" | Bega '+v.bega+'" | Mkono '+v.mkono+'"'
+ +'<br><b>Hesabu za kukata (inchi):</b><br>Mgongo upana: '+h.mgongo
+ +' | Mbele upana: '+h.mbele+' | Kiuno mbele: '+h.kiunoMbele
+ +'<br>Shingo: '+h.shingo+' | Nusu bega: '+h.bega+' | Kwapa kushuka: '+h.kwapa
+ +(v.kiunoSuruali?'<br>Suruali mbele: '+h.surualiMbele+' | Suruali nyuma: '+h.surualiNyuma:'')
+ +'<br>Acha inchi 0.5 ya kushonea kila upande.</div>'
+ +hatua.map((s,i)=>'<div class="kadi'+(i===0?" funguka":"")+'">'
+ +'<div class="kadiKichwa" onclick="this.parentNode.classList.toggle(\'funguka\')">'
+ +(i+1)+'. '+s.kichwa+' ▾</div><div class="kadiMwili"><div class="kadiNdani">'
+ +mchoro(s.mchoro,n.rangi||"#7fb069")+s.maelezo+'</div></div></div>').join("")
+ +((n.mapambo||[]).map(p=>'<div class="step"><b>🎀 '+p.jina+'</b>'
+ +mchoro("pambo",n.rangi||"#7fb069")+p.namna_ya_kukata+'</div>').join(""))
+ +'<button class="big orange" onclick="fungua(\'kushonaSec\')">🧵 NENDA KUSHONA</button>';}
+const funguaYaZamani2=fungua;
+fungua=function(id){funguaYaZamani2(id);
+ if(id==="kukataSec")jengaKukata();};
  MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

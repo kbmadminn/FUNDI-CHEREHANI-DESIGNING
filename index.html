@@ -564,6 +564,20 @@ fungua=function(id){funguaYaZamani3(id);
  if(!confirm("Ufute kazi ZOTE zilizohifadhiwa? Hazitarudi."))return;
  localStorage.removeItem("fundiKazi");vipimoSasa=null;jengaArchive();
  alert("🗑️ Zote zimefutwa");}
+ function futaKazi(i){
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]");
+ let h=zote.length-1-i;
+ if(!confirm("Ufute kazi ya "+zote[h].mteja+"?"))return;
+ zote.splice(h,1);localStorage.setItem("fundiKazi",JSON.stringify(zote));
+ vipimoSasa=null;jengaArchive();}
+const jengaArchiveYaZamani=jengaArchive;
+jengaArchive=function(){jengaArchiveYaZamani();
+ document.querySelectorAll("#archiveSec .step").forEach((el,i)=>{
+  if(el.innerText.includes("Hakuna kazi"))return;
+  el.innerHTML+='<button class="big red" onclick="futaKazi('+i+')">🗑️ FUTA KAZI HII</button>';});
+ let b=document.getElementById("archiveSec");
+ if(b.innerText.includes("FUNGUA TENA"))
+  b.innerHTML+='<button class="big red" onclick="futaZote()">🗑️ FUTA KAZI ZOTE</button>';};
  MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

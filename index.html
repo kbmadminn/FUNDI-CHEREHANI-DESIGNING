@@ -587,6 +587,36 @@ maelezo:"Jaza uzi juu na bobbin chini. Tension ikiwa kali uzi unakatika, ikiwa l
 maelezo:"<b>Mnyoofu:</b> kuunganisha vipande.<br><b>Overlock:</b> kuzuia kuchanika pembeni.<br><b>Wa siri:</b> kumalizia chini.<br>Acha inchi 0.5 ya kushonea."},
 {level:"LEVEL 1 - Msingi",kichwa:"4. Kupima kwa inchi",
 maelezo:"<b>Kifua:</b> sehemu pana zaidi, tepu usawa.<br><b>Kiuno:</b> sehemu nyembamba, kidole kimoja ndani.<br><b>Bega:</b> mfupa hadi mfupa.<br><b>Mkono:</b> bega hadi kifundo, umekunjwa kidogo.<br><b>Shingo:</b> ongeza 0.5.<br><b>Koti la mwanaume halina nyonga.</b>"}];
+DARASA.push(
+{level:"LEVEL 2 - Kati",kichwa:"5. Suruali ya mwanaume na seat",
+maelezo:"Vipimo: kiuno, <b>seat</b> (tako pana zaidi, tepu usawa), urefu, ndani ya mguu, paja, chini.<br>Mfano kimataifa: kiuno 30, seat 36.<br>Ongeza nafasi inchi 2-3 kwenye seat.<br><b>Rise:</b> akae, pima kiuno hadi kiti."},
+{level:"LEVEL 2 - Kati",kichwa:"6. Shati na kola yake",
+maelezo:"Mgongo, mbele mbili, mikono, kola na standi, mifuko.<br>Kola ina vipande viwili: standi shingoni, kola inayokunjika juu yake.<br>Gundi ngumu kwenye kola na mbele."},
+{level:"LEVEL 2 - Kati",kichwa:"7. Gauni na sketi",
+maelezo:"Mwanamke: kifua, kiuno, <b>nyonga</b>, urefu.<br>Sketi: kiuno gawa 4, nyonga gawa 4, nyonga iko inchi 7-8 chini ya kiuno.<br><b>Darts:</b> mikunjo inayochukua ziada, gauni libane kiunoni."},
+{level:"LEVEL 2 - Kati",kichwa:"8. Zipu",
+maelezo:"<b>Ya suruali:</b> kabla ya mkanda.<br><b>Ya siri ya gauni:</b> mguu maalum, kabla ya kufunga ubavu.<br>Ikikwama, sugua kwa mshumaa."});
+DARASA.push(
+{level:"LEVEL 3 - Juu",kichwa:"9. Suti na koti",
+maelezo:"Kifua ndicho kipimo kikuu. Koti: kifua + inchi 4-6 nafasi.<br>Mgongo, mbele, lapel, mikono vipande viwili.<br><b>Canvas</b> kifuani, pasi na mvuke kila hatua.<br>Bega liwe na pedi, lisizidi bega la mteja."},
+{level:"LEVEL 3 - Juu",kichwa:"10. Kitambaa na rangi",
+maelezo:"<b>Pamba:</b> inapumua, inakunjamana.<br><b>Polyester:</b> haikunjamani, inachemka.<br><b>Kitenge:</b> osha kwanza, inarudi.<br><b>Suti:</b> sufu na mchanganyiko.<br>Rangi: kijivu, bluu, nyeusi kwa ofisi."},
+{level:"LEVEL 3 - Juu",kichwa:"11. Bei na biashara",
+maelezo:"Bei = vifaa + uzi + umeme + muda wako + faida.<br>Chukua <b>asilimia 50</b> mbele.<br>Andika kila kazi kwenye app hii, tarehe ya kukabidhi.<br>Usikate kitambaa cha mteja kabla ya malipo ya mwanzo."},
+{level:"LEVEL 3 - Juu",kichwa:"12. Makosa ya kawaida",
+maelezo:"Kukata bila nafasi ya kushonea.<br>Kupima juu ya nguo nene.<br>Kusahau kuosha kitenge.<br>Kumalizisha bila kupiga pasi.<br><b>Pasi ndiyo siri ya kazi inayoonekana ya dukani.</b>"});
+function jengaDarasa(){
+ let b=document.getElementById("darasaSec");if(!b)return;
+ let h="<h2>🎓 Darasa la Ushonaji</h2>";
+ let levelYaMwisho="";
+ DARASA.forEach(s=>{
+  if(s.level!=levelYaMwisho){levelYaMwisho=s.level;
+   h+='<div class="card"><h3>'+s.level+'</h3></div>';}
+  h+='<div class="step"><b>'+s.kichwa+'</b><br>'+s.maelezo+'</div>';});
+ b.innerHTML=h;}
+const funguaKablaYaDarasa=fungua;
+fungua=function(jina){funguaKablaYaDarasa(jina);
+ if(jina=="Darasa")jengaDarasa();};
 MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

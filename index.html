@@ -7,41 +7,33 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#0b1622;color:#fff}
-button,input,select,textarea{font-family:inherit}
 label{display:block;margin:14px 0 5px;color:#ffd97a}
 input,select,textarea{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px}
-.big{width:100%;margin:12px 0;padding:15px;border:0;border-radius:14px;
-background:#2471a3;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-.green{background:#1e8449}.purple{background:#7d3c98}
-.orange{background:#d4820a}.red{background:#c0392b}
+.big{width:100%;margin:12px 0;padding:15px;border:0;border-radius:14px;background:#2471a3;color:#fff;font-size:16px;font-weight:bold}
+.green{background:#1e8449}.purple{background:#7d3c98}.orange{background:#d4820a}.red{background:#c0392b}
 .box{background:#7b341e;padding:15px;border-radius:14px;margin:12px 0;line-height:1.6}
 .step{background:#162636;padding:15px;border-radius:14px;margin:12px 0;line-height:1.6}
 .step svg{width:100%;background:#fff;border-radius:12px;margin:10px 0}
 #loginSec{max-width:420px;margin:0 auto;padding:36px 22px;text-align:center}
-#loginSec h1{color:orange;margin-bottom:4px}
+#loginSec h1{color:orange}
 #main{display:none}
-nav{position:fixed;left:0;top:0;bottom:0;width:96px;background:#0b1622;
-border-right:3px solid orange;padding:10px 6px;overflow-y:auto;z-index:5}
-nav h3{color:orange;margin:4px 0 14px;font-size:16px;line-height:1.3}
-nav button{width:100%;margin:5px 0;padding:11px 2px;border:0;border-radius:12px;
-background:#1c2b3a;color:#fff;font-size:13px;cursor:pointer}
+nav{position:fixed;left:0;top:0;bottom:0;width:96px;background:#0b1622;border-right:3px solid orange;padding:10px 6px;overflow-y:auto;z-index:5}
+nav h3{color:orange;margin:4px 0 14px;font-size:16px}
+nav button{width:100%;margin:5px 0;padding:11px 2px;border:0;border-radius:12px;background:#1c2b3a;color:#fff;font-size:13px}
 nav button.active{background:orange;color:#111;font-weight:bold}
 main{margin-left:96px;padding:14px}
 .sehemu{display:none}
 .sehemu.active{display:block;animation:ingia .35s ease}
-@keyframes ingia{from{opacity:0;transform:translateY(14px)}
-to{opacity:1;transform:translateY(0)}}
+@keyframes ingia{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .kadi{background:#162636;border-radius:14px;margin:12px 0;overflow:hidden}
 .kadiKichwa{padding:15px;cursor:pointer;font-weight:bold}
 .kadiMwili{max-height:0;overflow:hidden;transition:max-height .45s ease}
 .kadi.funguka .kadiMwili{max-height:4000px}
 .kadiNdani{padding:0 15px 15px;line-height:1.65}
-.badge{background:#e74c3c;color:#fff;border-radius:50%;
-padding:1px 7px;font-size:12px;font-weight:bold}
+.badge{background:#e74c3c;color:#fff;border-radius:50%;padding:1px 7px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
-
 <div id="loginSec">
 <h1>🧵 FUNDI CHEREHANI</h1>
 <p>Ingia kwa akaunti yako</p>
@@ -52,7 +44,6 @@ padding:1px 7px;font-size:12px;font-weight:bold}
 <button class="big green" onclick="ingia()">INGIA</button>
 <div id="loginStatus"></div>
 </div>
-
 <div id="main">
 <nav id="menu"></nav>
 <main>
@@ -67,43 +58,116 @@ padding:1px 7px;font-size:12px;font-weight:bold}
 <div id="watumiajiSec" class="sehemu"></div>
 </main>
 </div>
-
 <script>
 const MENU=[
- ["noticeSec","🔔 Notice","notice"],
- ["pichaSec","🖼️ Weka picha","picha"],
- ["vipimoSec","📏 Kupima","kupima"],
- ["kukataSec","✂️ Kukata","kukata"],
- ["kushonaSec","🧵 Kushona","kushona"],
- ["supaSec","💾 Supabase","supabase"],
- ["darasaSec","🎓 Darasa","darasa"],
- ["archiveSec","📁 Tulizoshona","archive"],
- ["watumiajiSec","👥 Watumiaji","watumiaji"]
-];
+ ["noticeSec","🔔 Notice","notice"],["pichaSec","🖼️ Weka picha","picha"],
+ ["vipimoSec","📏 Kupima","kupima"],["kukataSec","✂️ Kukata","kukata"],
+ ["kushonaSec","🧵 Kushona","kushona"],["supaSec","💾 Supabase","supabase"],
+ ["darasaSec","🎓 Darasa","darasa"],["archiveSec","📁 Tulizoshona","archive"],
+ ["watumiajiSec","👥 Watumiaji","watumiaji"]];
+const RUHUSA=[
+ ["notice","Notice"],["picha","Weka picha"],["kupima","Kupima"],
+ ["kukata","Kukata"],["kushona","Kushona"],["supabase","Supabase"],
+ ["darasa","Darasa"],["archive","Tulizoshona"],["bei","Bei na madeni"],
+ ["watumiaji","Watumiaji na access"]];
 let mtumiajiSasa=null;
-function anaRuhusa(u){return true;} // kipande 2 kitaibadilisha
-function anaRuhusaNote(id){return true;} // kipande 2 kitaibadilisha
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return "h"+h;}
+function watumiaji(){return JSON.parse(localStorage.getItem("fundiUsers")||"[]");}
+function hifadhiWatumiaji(w){localStorage.setItem("fundiUsers",JSON.stringify(w));}
+function anaRuhusa(u){
+ if(!mtumiajiSasa)return false;
+ if(mtumiajiSasa.aina==="admin")return true;
+ return (mtumiajiSasa.ruhusa||[]).includes(u);}
+function anaRuhusaNote(id){
+ if(!mtumiajiSasa)return false;
+ if(mtumiajiSasa.aina==="admin")return true;
+ return (mtumiajiSasa.notes||[]).includes(id);}
 function jengaMenu(){
  document.getElementById("menu").innerHTML="<h3>FUNDI CHEREHANI</h3>"
  +MENU.filter(m=>anaRuhusa(m[2])).map(m=>
-  '<button id="btn-'+m[0]+'" onclick="fungua(\''+m[0]+'\')">'+m[1]+'</button>').join("")
+ '<button id="btn-'+m[0]+'" onclick="fungua(\''+m[0]+'\')">'+m[1]+'</button>').join("")
  +'<button class="red" onclick="toka()">🚪 Toka</button>';}
 function fungua(id){
  document.querySelectorAll(".sehemu").forEach(s=>s.classList.remove("active"));
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  let b=document.getElementById("btn-"+id);if(b)b.classList.add("active");
+ if(id==="watumiajiSec")jengaWatumiaji();
  window.scrollTo(0,0);}
-function ingia(){ // ya kuangalia muonekano tu, kipande 2 kitaibadilisha
+function angaliaLogin(){
+ if(!watumiaji().length)
+  document.getElementById("loginStatus").innerHTML=
+  '<div class="box">👑 <b>Mara ya kwanza:</b> andika jina na nenosiri '
+  +'unavyotaka viwe vya <b>admin</b>, halafu bonyeza INGIA.</div>';}
+function ingia(){
+ let jina=document.getElementById("loginJina").value.trim().toLowerCase();
+ let pass=document.getElementById("loginNenosiri").value;
+ if(!jina||pass.length<4){alert("Andika jina na nenosiri la herufi 4 au zaidi");return;}
+ let w=watumiaji();
+ if(!w.length){
+  if(!confirm("Utengeneze admin '"+jina+"'?"))return;
+  w=[{jina:jina,pass:hash(pass),aina:"admin",ruhusa:[],notes:[]}];
+  hifadhiWatumiaji(w);}
+ let u=w.find(x=>x.jina===jina&&x.pass===hash(pass));
+ if(!u){document.getElementById("loginStatus").innerHTML=
+  '<div class="box">❌ Jina au nenosiri si sahihi. Huwezi kuingia.</div>';return;}
+ mtumiajiSasa=u;
+ document.getElementById("loginNenosiri").value="";
  document.getElementById("loginSec").style.display="none";
  document.getElementById("main").style.display="block";
- jengaMenu();fungua("noticeSec");}
-function toka(){
+ jengaMenu();
+ let yaKwanza=MENU.find(m=>anaRuhusa(m[2]));
+ if(yaKwanza)fungua(yaKwanza[0]);
+ else alert("Huna ruhusa ya sehemu yoyote. Mwambie admin akuruhusu.");}
+function toka(){mtumiajiSasa=null;
  document.getElementById("main").style.display="none";
- document.getElementById("loginSec").style.display="block";}
+ document.getElementById("loginSec").style.display="block";
+ angaliaLogin();}
+function jengaWatumiaji(){
+ let box=document.getElementById("watumiajiSec");
+ if(!anaRuhusa("watumiaji")){
+  box.innerHTML='<div class="box">⛔ Huna ruhusa ya sehemu hii.</div>';return;}
+ box.innerHTML='<div class="box"><b>👥 Watumiaji na access</b><br>'
+ +'Tick sehemu anazoweza kuona user. Asichotickiwa hakioni kabisa.</div>'
+ +'<label>Jina la user mpya</label><input id="userJina" placeholder="mfano: juma">'
+ +'<label>Nenosiri la user</label><input id="userPass" type="password" placeholder="Herufi 4 au zaidi">'
+ +RUHUSA.filter(r=>r[0]!=="watumiaji").map(r=>
+ '<label><input type="checkbox" class="ruhusaMpya" value="'+r[0]+'" style="width:auto"> '+r[1]+'</label>').join("")
+ +'<button class="big green" onclick="ongezaUser()">➕ ONGEZA USER</button>'
+ +'<div id="orodhaUsers"></div>';
+ onyeshaUsers();}
+function ongezaUser(){
+ let jina=document.getElementById("userJina").value.trim().toLowerCase();
+ let pass=document.getElementById("userPass").value;
+ let w=watumiaji();
+ if(!jina||pass.length<4){alert("Jaza jina na nenosiri la herufi 4+");return;}
+ if(w.some(x=>x.jina===jina)){alert("Jina hilo lipo tayari");return;}
+ let ruhusa=[...document.querySelectorAll(".ruhusaMpya:checked")].map(c=>c.value);
+ w.push({jina:jina,pass:hash(pass),aina:"user",ruhusa:ruhusa,notes:[]});
+ hifadhiWatumiaji(w);jengaWatumiaji();
+ alert("✅ User "+jina+" ameongezwa");}
+function onyeshaUsers(){
+ document.getElementById("orodhaUsers").innerHTML=watumiaji().map((u,i)=>
+ '<div class="step"><b>'+u.jina+'</b> ('+u.aina+')<br>'
+ +(u.aina==="admin"?"Anaona kila kitu":
+ RUHUSA.filter(r=>r[0]!=="watumiaji").map(r=>
+ '<label><input type="checkbox" style="width:auto" '
+ +((u.ruhusa||[]).includes(r[0])?"checked":"")
+ +' onchange="badiliRuhusa('+i+',\''+r[0]+'\',this.checked)"> '+r[1]+'</label>').join("")
+ +'<button class="big red" onclick="futaUser('+i+')">🗑️ FUTA USER</button>')
+ +'</div>').join("");}
+function badiliRuhusa(i,r,on){
+ let w=watumiaji();w[i].ruhusa=w[i].ruhusa||[];
+ if(on&&!w[i].ruhusa.includes(r))w[i].ruhusa.push(r);
+ if(!on)w[i].ruhusa=w[i].ruhusa.filter(x=>x!==r);
+ hifadhiWatumiaji(w);}
+function futaUser(i){let w=watumiaji();
+ if(!confirm("Umfute "+w[i].jina+"?"))return;
+ w.splice(i,1);hifadhiWatumiaji(w);jengaWatumiaji();}
 MENU.forEach(m=>{
  document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
+angaliaLogin();
 </script>
 </body>
 </html>

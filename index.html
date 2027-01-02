@@ -495,6 +495,29 @@ function jengaKukata(){
 const funguaYaZamani2=fungua;
 fungua=function(id){funguaYaZamani2(id);
  if(id==="kukataSec")jengaKukata();};
+ function futaKazi(i){
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]");
+ let halisi=zote.length-1-i;
+ if(!confirm("Ufute kazi ya "+zote[halisi].mteja+" ("+zote[halisi].nguo.nguo+")? Haitarudi."))return;
+ zote.splice(halisi,1);
+ localStorage.setItem("fundiKazi",JSON.stringify(zote));
+ vipimoSasa=null;jengaArchive();alert("🗑️ Imefutwa");}
+function jengaArchive(){
+ let box=document.getElementById("archiveSec");
+ if(!anaRuhusa("archive")){box.innerHTML='<div class="box">⛔ Huna ruhusa.</div>';return;}
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]").slice().reverse();
+ box.innerHTML='<div class="box"><b>📁 Tulizoshona</b></div>'
+ +(zote.length?zote.map((k,i)=>'<div class="step"><b>'+k.nguo.nguo+'</b> ya '+k.mteja
+ +'<br>'+k.tarehe+(k.imekamilika?" | ✅ Imekamilika":" | ⏳ Bado")
+ +'<br>Kifua '+(k.vipimo.kifua||"-")+'" Kiuno '+(k.vipimo.kiuno||"-")+'"'
+ +'<button class="big" onclick="funguaKazi('+i+')">📂 FUNGUA TENA</button>'
+ +'<button class="big red" onclick="futaKazi('+i+')">🗑️ FUTA KAZI HII</button></div>').join("")
+ +'<button class="big red" onclick="futaZote()">🗑️ FUTA KAZI ZOTE</button>'
+ :'<div class="step">Hakuna kazi bado.</div>');}
+function futaZote(){
+ if(!confirm("Ufute kazi ZOTE zilizohifadhiwa? Hazitarudi."))return;
+ localStorage.removeItem("fundiKazi");vipimoSasa=null;jengaArchive();
+ alert("🗑️ Zote zimefutwa");}
  MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

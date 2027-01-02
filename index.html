@@ -518,6 +518,52 @@ function futaZote(){
  if(!confirm("Ufute kazi ZOTE zilizohifadhiwa? Hazitarudi."))return;
  localStorage.removeItem("fundiKazi");vipimoSasa=null;jengaArchive();
  alert("🗑️ Zote zimefutwa");}
+ const hatuaManualYaZamani=hatuaManual,shonaManualYaZamani=shonaManual;
+hatuaManual=function(s,k){return hatuaManualYaZamani(s,k).map(x=>
+ ({...x,maelezo:x.maelezo.replace(/cm/g,"inchi")}));};
+shonaManual=function(s,k){return shonaManualYaZamani(s,k).map(x=>
+ ({...x,maelezo:x.maelezo.replace(/cm/g,"inchi")}));};
+function jengaKushona(){
+ let box=document.getElementById("kushonaSec");
+ if(!anaRuhusa("kushona")){box.innerHTML='<div class="box">⛔ Huna ruhusa ya Kushona.</div>';return;}
+ let kazi=vipimoSasa||JSON.parse(localStorage.getItem("fundiKazi")||"[]").slice(-1)[0];
+ if(!kazi){box.innerHTML='<div class="box">⚠️ Kwanza jaza vipimo kwenye <b>Kupima</b>.</div>';return;}
+ vipimoSasa=kazi;let n=kazi.nguo;
+ let hatua=(n.namna_ya_kushona&&n.namna_ya_kushona.length)?n.namna_ya_kushona:shonaManual("koti",n.aina_kola);
+ box.innerHTML='<div class="box"><b>🧵 Kushona: '+n.nguo+'</b> ya '+kazi.mteja
+ +'<br>Kola: '+n.aina_kola+' | Vifungo: '+n.idadi_vifungo
+ +' | Piping: '+(n.piping?"ipo, ishone kabla ya kufunga mishono":"hakuna")
+ +'<br>Piga pasi kila mshono ukimaliza. Usiruke.</div>'
+ +hatua.map((s,i)=>'<div class="kadi'+(i===0?" funguka":"")+'">'
+ +'<div class="kadiKichwa" onclick="this.parentNode.classList.toggle(\'funguka\')">'
+ +(i+1)+'. '+s.kichwa+' ▾</div><div class="kadiMwili"><div class="kadiNdani">'
+ +mchoro(s.mchoro,n.rangi||"#7fb069")+s.maelezo+'</div></div></div>').join("")
+ +((n.mapambo||[]).map(p=>'<div class="step"><b>🎀 '+p.jina+'</b>'
+ +mchoro("pambo",n.rangi||"#7fb069")+p.namna_ya_kushona+'</div>').join(""))
+ +'<button class="big green" onclick="malizaKazi()">✅ NIMEMALIZA KUSHONA</button>';}
+function malizaKazi(){
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]");
+ if(zote.length)zote[zote.length-1].imekamilika=true;
+ localStorage.setItem("fundiKazi",JSON.stringify(zote));
+ alert("🎉 Hongera! Kazi imehifadhiwa kwenye Tulizoshona.");
+ fungua("archiveSec");}
+function jengaArchive(){
+ let box=document.getElementById("archiveSec");
+ if(!anaRuhusa("archive")){box.innerHTML='<div class="box">⛔ Huna ruhusa.</div>';return;}
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]").slice().reverse();
+ box.innerHTML='<div class="box"><b>📁 Tulizoshona</b></div>'
+ +(zote.length?zote.map((k,i)=>'<div class="step"><b>'+k.nguo.nguo+'</b> ya '+k.mteja
+ +'<br>'+k.tarehe+(k.imekamilika?" | ✅ Imekamilika":" | ⏳ Bado")
+ +'<br>Kifua '+(k.vipimo.kifua||"-")+'" Kiuno '+(k.vipimo.kiuno||"-")+'"'
+ +'<button class="big" onclick="funguaKazi('+i+')">📂 FUNGUA TENA</button></div>').join("")
+ :'<div class="step">Hakuna kazi bado.</div>');}
+function funguaKazi(i){
+ let zote=JSON.parse(localStorage.getItem("fundiKazi")||"[]").slice().reverse();
+ vipimoSasa=zote[i];nguoIliyochaguliwa=zote[i].nguo;fungua("vipimoSec");}
+const funguaYaZamani3=fungua;
+fungua=function(id){funguaYaZamani3(id);
+ if(id==="kushonaSec")jengaKushona();
+ if(id==="archiveSec")jengaArchive();};
  MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();

@@ -382,7 +382,43 @@ function hifadhiVipimo(){
  +'<button class="big orange" onclick="fungua(\'kukataSec\')">✂️ NENDA KUKATA</button></div>';}
 const funguaYaZamani=fungua;
 fungua=function(id){funguaYaZamani(id);
- if(id==="vipimoSec")jengaVipimo();};MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
+ if(id==="vipimoSec")jengaVipimo();};
+ function badiliNguoVipimo(){
+ let n=nguoIliyochaguliwa;
+ n.nguo=document.getElementById("vNguo").value;
+ n.jinsia=document.getElementById("vJinsia").value;
+ n.sehemu_zinazoonekana=document.getElementById("vSehemu").value.split(",");
+ jengaVipimo();}
+function jengaVipimo(){
+ let box=document.getElementById("vipimoSec");
+ if(!anaRuhusa("kupima")){box.innerHTML='<div class="box">⛔ Huna ruhusa ya Kupima.</div>';return;}
+ if(!nguoIliyochaguliwa)nguoIliyochaguliwa={nguo:"Kaunda",jinsia:"Mwanaume",
+  sehemu_zinazoonekana:["koti","suruali"],aina_kola:"mandarin",
+  idadi_vifungo:5,piping:false,rangi:"#7fb069",mikono:"",umbo:"",
+  mapambo:[],vipande:[],namna_ya_kukata:[],namna_ya_kushona:[]};
+ let n=nguoIliyochaguliwa,sehemu=n.sehemu_zinazoonekana;
+ box.innerHTML='<div class="box"><b>📏 Kupima</b><br>Chagua nguo sahihi hapa, '
+ +'vipimo vitabadilika vyenyewe.</div>'
+ +'<label>Aina ya nguo</label><select id="vNguo" onchange="badiliNguoVipimo()">'
+ +["Gauni","Suti","Kaunda","Shati","Suruali","Sketi","Blouse","Kanzu","Abaya","Jumpsuit","Overall","Jacket","Tracksuit","Shorts","Uniform"]
+ .map(x=>'<option '+(x===n.nguo?"selected":"")+'>'+x+'</option>').join("")+'</select>'
+ +'<label>Jinsia</label><select id="vJinsia" onchange="badiliNguoVipimo()">'
+ +["Mwanamke","Mwanaume"].map(x=>'<option '+(x===n.jinsia?"selected":"")+'>'+x+'</option>').join("")+'</select>'
+ +'<label>Kinachoshonwa</label><select id="vSehemu" onchange="badiliNguoVipimo()">'
+ +[["koti","Juu / koti tu"],["koti,suruali","Koti na suruali"],
+ ["suruali","Suruali tu"],["juu","Gauni / kanzu / abaya"]]
+ .map(x=>'<option value="'+x[0]+'" '+(x[0]===sehemu.join(",")?"selected":"")+'>'+x[1]+'</option>').join("")+'</select>'
+ +'<div class="box"><b>'+n.nguo+'</b> ('+n.jinsia+') | Kola: '+n.aina_kola
+ +' | Vifungo: '+n.idadi_vifungo+' | Piping: '+(n.piping?"ipo":"hakuna")+'</div>'
+ +'<label>Jina la mteja</label><input id="mteja" placeholder="mfano: Juma Ally">'
+ +'<label>Simu ya mteja</label><input id="simuMteja" placeholder="07XX XXX XXX">'
+ +VIPIMO.filter(v=>sehemu.includes(v[2])||sehemu.includes("juu")&&v[2]==="koti")
+ .map(v=>'<label>'+v[1]+'</label><input id="v_'+v[0]
+ +'" type="number" step="0.5" placeholder="cm">').join("")
+ +'<label>Maelezo ya ziada</label><textarea id="maelezoVipimo" rows="2"></textarea>'
+ +'<button class="big green" onclick="hifadhiVipimo()">💾 HIFADHI VIPIMO</button>'
+ +'<div id="vipimoStatus"></div>';}
+ MENU.forEach(m=>{document.getElementById(m[0]).innerHTML=
  '<div class="box"><b>'+m[1]+'</b><br>Sehemu hii itajazwa kwenye kipande chake.</div>';});
 angaliaLogin();
 </script></body></html>

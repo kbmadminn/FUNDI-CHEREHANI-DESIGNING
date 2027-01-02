@@ -219,9 +219,8 @@ function badilishaKola(i,val){aiStyle.nguo_za_picha[i].aina_kola=val;alert("Kola
  +"Hatua 8 za kukata na 8 za kushona. Mapambo hakuna ni []. "
  +"mchoro: mgongo,mbele,kola,mkono,suruali,sketi,mkanda,pambo,paneli,zipu,mabega,chini. "
  +"Usitumie nukuu ndani ya maelezo.";
- let body=JSON.stringify({contents:[{parts:[{text:prompt},
- {inline_data:{mime_type:pichaData.substring(5,pichaData.indexOf(";")),
- data:pichaData.substring(pichaData.indexOf(",[STRIPPED]
+  let body=JSON.stringify({contents:[{parts:[{text:prompt},
+ {inline_data:{mime_type:"image/jpeg",data:pichaData.split(",")[1]}}]}],
  generationConfig:{temperature:0.2,maxOutputTokens:8192,responseMimeType:"application/json"}});
  aiStyle=null;let kosa="";
  let models=["gemini-3.8-flash","gemini-3.8-flash-lite","gemini-flash-latest","gemini-3.5-flash"];
